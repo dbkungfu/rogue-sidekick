@@ -2,7 +2,7 @@
 
 **An unofficial companion app for Mini Rogue.**
 
-Rogue Sidekick replaces the character card while you play the Mini Rogue solo dungeon game. It tracks your hero's HP, Armor, Food, Gold, XP and rank, your spells and where you are in the dungeon, and it runs combat against monsters and bosses with dice, cinematic battle scenes and a storybook cut-paper look.
+Rogue Sidekick replaces the character card while you play the original Mini Rogue solo 9 cards dungeon game (not expansion). It tracks your hero's HP, Armor, Food, Gold, XP and rank, your spells and where you are in the dungeon, and it runs combat against monsters and bosses with dice, cinematic battle scenes and a storybook cut-paper look.
 
 ![Preview](docs/preview.png)
 
