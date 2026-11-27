@@ -1697,6 +1697,8 @@ main > .tab .card,.scrollStage .scrollClone .card{padding-top:9px!important;padd
 #tab-stats .slot .cast{flex:1;height:32px!important;margin:0!important}
 #tab-stats .slot .drop{height:32px!important;width:32px!important;margin:0!important}
 .scrollStage .scrollClone{margin:0!important}
+.nrOpt.last::after{content:'Last time';margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--plum)}
+html[data-theme="dark"] .nrOpt.last::after{color:#C9A8F2}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -1965,7 +1967,7 @@ body.inBattle .dock{visibility:visible}
       <div><b>You still need the Mini Rogue cards.</b><p>This app replaces the character card. Play the dungeon cards as usual.</p></div>
     </div>
     <ol class="steps">
-      <li><span class="hn">1</span><div><b>Pick a hero</b><p>Tap <em>New run</em> and pick a hero. First time, choose <em>In-app</em> or <em>My dice</em>.</p></div></li>
+      <li><span class="hn">1</span><div><b>Pick a hero</b><p>Tap <em>New run</em>, pick a hero, then <em>In-app</em> or <em>My dice</em>.</p></div></li>
       <li><span class="hn">2</span><div><b>Play your room card</b><p>Use <em>Room roll</em> or <em>Gain a spell</em> on the Map. Update Gold, Food and HP on <em>Stats</em>.</p></div></li>
       <li><span class="hn">3</span><div><b>Fight monsters</b><p><em>Map → Fight monster</em> opens the battle. Bosses start on their own.</p></div></li>
       <li><span class="hn">4</span><div><b>Roll and hit</b><p>Tap your dice faces, then <em>Deal damage</em>.</p></div></li>
@@ -2912,7 +2914,7 @@ function renderDiffs(){ const el=$('diffs'); el.innerHTML='';
   Object.entries(DIFFS).forEach(([k,d])=>{ const b=document.createElement('button'); b.className='diff'; b.setAttribute('aria-pressed',String(k===pickDiff));
     b.setAttribute('aria-label',`${AVATARS[k].title}, ${d.name}: HP ${d.hp}, Armor ${d.armor}, Gold ${d.gold}, Food ${d.food}`);
     b.innerHTML=`<span class="av" aria-hidden="true">${AVATARS[k].svg}</span><b>${AVATARS[k].title}</b><em>${d.name}</em><span class="dStats" aria-hidden="true"><i class="h"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.hp}</svg>${d.hp}</i><i class="a"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.armor}</svg>${d.armor}</i><i class="g"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.gold}</svg>${d.gold}</i><i class="f"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.food}</svg>${d.food}</i></span>`;
-    b.onclick=()=>{ pickDiff=k; renderDiffs(); b.classList.add('chosen'); setTimeout(()=>{ if(diceChosen()) $('okRun').click(); else { $('nrStep1').hidden=true; $('nrStep2').hidden=false; $('nrDice2').querySelectorAll('.nrOpt').forEach(o=>o.classList.remove('on')); } },260); }; el.appendChild(b); }); }
+    b.onclick=()=>{ pickDiff=k; renderDiffs(); b.classList.add('chosen'); setTimeout(()=>{ $('nrStep1').hidden=true; $('nrStep2').hidden=false; $('nrDice2').querySelectorAll('.nrOpt').forEach(o=>{ const on=o.dataset.mode===diceMode; o.classList.toggle('last',on); o.classList.remove('on'); }); },260); }; el.appendChild(b); }); }
 function openNewRun(){ pickDiff=state.difficulty||'normal'; renderDiffs(); $('nrStep1').hidden=false; $('nrStep2').hidden=true; scrim.classList.add('show'); const c=$('diffs').querySelector('[aria-pressed="true"]'); (c||$('cancelRun')).focus(); }
 $('newRun').onclick=()=>{ openNewRun(); return; scrim.classList.add('show'); $('cancelRun').focus(); };
 $('cancelRun').onclick=()=>scrim.classList.remove('show');
