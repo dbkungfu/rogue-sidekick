@@ -1699,6 +1699,52 @@ main > .tab .card,.scrollStage .scrollClone .card{padding-top:9px!important;padd
 .scrollStage .scrollClone{margin:0!important}
 .nrOpt.last::after{content:'Last time';margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--plum)}
 html[data-theme="dark"] .nrOpt.last::after{color:#C9A8F2}
+
+/* 3D dice */
+.cubeWrap{position:relative;width:var(--s);height:var(--s);perspective:calc(var(--s) * 6);display:inline-block}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.cf{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16%;border-radius:20%;
+  background:radial-gradient(circle at 30% 25%,#FFFFFF,#FFF6E4 60%,#EEDDBD);box-shadow:inset 0 0 0 1px rgba(120,85,40,.25),inset -3px -4px 6px rgba(120,85,40,.18);backface-visibility:hidden}
+.cf i{width:100%;height:100%;max-width:9px;max-height:9px;border-radius:50%;place-self:center;background:#2B2140;visibility:hidden;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
+.cf.front{transform:translateZ(calc(var(--s) / 2))}
+.cf.back{transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.cf.right{transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
+.cf.left{transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}
+.cf.top{transform:rotateX(90deg) translateZ(calc(var(--s) / 2))}
+.cf.bottom{transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))}
+.cubeShadow{position:absolute;left:8%;right:8%;bottom:-14%;height:22%;border-radius:50%;background:rgba(40,20,0,.45);filter:blur(3px)}
+.cubeHost{display:inline-block;position:relative;vertical-align:middle}
+.rrDie{overflow:visible}
+
+/* centred dice popup */
+.rollPop{position:fixed;inset:0;z-index:32;display:none;align-items:center;justify-content:center;background:rgba(43,33,64,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.rollPop.show{display:flex;animation:rpIn .18s ease-out}
+.rollPop.closing{animation:rpOut .22s ease-in forwards}
+@keyframes rpIn{from{opacity:0}to{opacity:1}}
+@keyframes rpOut{to{opacity:0}}
+.rpBox{min-width:220px;max-width:92vw;padding:16px 22px 18px;border-radius:24px 20px 22px 21px;text-align:center;background:var(--tex),#FFF7E8;
+  box-shadow:0 6px 0 rgba(0,0,0,.15),0 24px 44px -12px rgba(0,0,0,.55);animation:rpPop .3s cubic-bezier(.25,1.5,.5,1)}
+html[data-theme="dark"] .rpBox{background:var(--tex),#2E2646}
+@keyframes rpPop{from{transform:scale(.8)}to{transform:none}}
+.rpTitle{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.rpDice{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;padding:30px 6px 18px;min-height:110px;align-items:flex-end}
+.rpHost{display:inline-block;position:relative}
+.rpHost .die{border-radius:20%}
+.rpHost .die i{width:22%;height:22%}
+.rpRes{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:26px;line-height:1;color:var(--ink);min-height:26px;opacity:0;transform:translateY(6px);transition:.2s}
+.rpRes.show{opacity:1;transform:none}
+.rpHost .cf i{max-width:none!important;max-height:none!important;width:62%!important;height:62%!important}
+.rpHost .die{padding:14%!important}
+.rpHost .die i{width:62%!important;height:62%!important;border-radius:50%}
+
+/* dice popup: just the dice */
+.rollPop{background:rgba(20,12,30,.18)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.rpBox{background:none!important;box-shadow:none!important;padding:0!important;animation:none!important}
+.rpTitle,.rpRes{display:none!important}
+.rpDice{padding:0!important;min-height:0!important}
+.rpHost .die,.rpHost .cf{box-shadow:0 6px 0 #D8C29A,0 14px 22px -6px rgba(0,0,0,.45)!important}
+.appVer{margin:0 0 10px!important;text-align:center;font-size:11.5px!important;color:var(--sub);letter-spacing:.04em}
+body.diceRolling #faces,body.diceRolling #totalBox,body.diceRolling #rrDie{opacity:0}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -1976,6 +2022,7 @@ body.inBattle .dock{visibility:visible}
     </ol>
     <p class="helpNote">Unofficial fan-made companion · not affiliated with Mini Rogue's publishers.</p>
     <div class="licBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div><b>License</b><p>Free for personal, non-commercial use. Selling this app or charging for it is not allowed. <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a></p></div></div>
+    <p class="appVer" id="appVer"></p>
     <button class="dockBtn" id="helpOk" style="width:100%">Got it</button>
   </div>
 </div>
@@ -2059,6 +2106,7 @@ body.inBattle .dock{visibility:visible}
   </div>
 </div>
 </div>
+<div class="rollPop" id="rollPop" aria-live="polite"><div class="rpBox"><div class="rpTitle" id="rpTitle"></div><div class="rpDice" id="rpDice"></div><div class="rpRes" id="rpRes"></div></div></div>
 <div class="slash" id="slash" aria-hidden="true"></div>
 <div class="cine" id="cine" role="alertdialog" aria-live="assertive"></div>
 <div class="travel" id="travel" role="status" aria-live="polite"></div>
@@ -2093,6 +2141,7 @@ body.inBattle .dock{visibility:visible}
 
 <script>
 const ICO={hp: `<path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/><path d="M7.6 8.6a2.4 2.4 0 0 1 2.2-1.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`, armor: `<path fill-rule="evenodd" d="M12 2.4l8.2 3.3v5.7c0 5.1-3.5 9-8.2 10.9-4.7-1.9-8.2-5.8-8.2-10.9V5.7zM12 5.3v14.3c3.3-1.7 5.4-4.6 5.4-8.2V7.5z"/>`, food: `<ellipse cx="15.2" cy="8.8" rx="6.2" ry="5.2" transform="rotate(-45 15.2 8.8)"/><path d="M11 13l-4.8 4.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="4.4" cy="17" r="2"/><circle cx="7" cy="19.6" r="2"/>`, gold: `<path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>`, xp: `<path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`};
+const APP_VERSION='1.36.0'; // bump on every code change (keep sw.js VERSION in step)
 const TILES = [
   {key:'food', name:'Food', min:0, max:8, start:6, color:'#5BBF6A', icon:ICO.food},
   {key:'armor', name:'Armor', min:0, max:5, start:3, color:'#5B9BF8', icon:ICO.armor},
@@ -2223,7 +2272,7 @@ let battleWasOpen=false;
 function renderBattle(){
   const open = !!state.enemy && state.hp>0;
   const el=$('battle');
-  if(open && !battleWasOpen){ el.classList.remove('closing'); el.classList.add('show'); document.body.classList.add('inBattle'); el.querySelector('.bScroll').scrollTop=0; }
+  if(open && !battleWasOpen){ el.classList.remove('closing'); el.classList.add('show'); document.body.classList.add('diceRolling'); document.body.classList.add('inBattle'); el.querySelector('.bScroll').scrollTop=0; }
   if(!open && battleWasOpen){ const wait=Math.max(0,(typeof slashUntil!=='undefined'?slashUntil:0)-Date.now());
     setTimeout(()=>{ if(state.enemy&&state.hp>0) return; el.classList.add('closing');
       setTimeout(()=>{ if(!(state.enemy&&state.hp>0)){ el.classList.remove('show','closing'); document.body.classList.remove('inBattle'); renderFoe(); } },350); }, wait); }
@@ -2800,8 +2849,8 @@ $('mapFight2').onclick=()=>{
   else if(fm==='boss') startFight('boss');
 };
 $('roomRoll').onclick=()=>{
-  const v=d6(); const box=$('rrDie'); box.innerHTML=''; box.appendChild(dieEl(v));
-  $('rrOut').textContent='You rolled '+v; addLog('Room roll: '+v); save(); render();
+  const v=d6(); const box=$('rrDie'); $('roomRoll').disabled=true; $('rrOut').textContent='Rolling…';
+  rollPopup([v],'Room roll','You rolled '+v,()=>{ box.innerHTML=''; const d=dieEl(v); d.classList.remove('roll'); box.appendChild(d); $('rrOut').textContent='You rolled '+v; $('roomRoll').disabled=false; }); addLog('Room roll: '+v); save(); render();
   try{ navigator.vibrate && navigator.vibrate(15); }catch(e){}
 };
 $('travel').addEventListener('click',closeTravel);
@@ -3083,6 +3132,51 @@ const readSnap=s=>!s?null:(typeof s.data==='function'?s.data():(s.data&&typeof s
 
 if(state.enemy && state.atk && state.atk.chains){ lastAttack=state.atk; try{ showRoll(lastAttack.chains,true,lastAttack.label,[]); }catch(e){} }
 
+
+// ===================== realistic 3D dice tumble =====================
+const CUBE_FACE={1:'front',6:'back',3:'right',4:'left',2:'top',5:'bottom'};
+const CUBE_END={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};
+function cubeEl(size){
+  const w=document.createElement('div'); w.className='cubeWrap'; w.style.setProperty('--s',size+'px');
+  const c=document.createElement('div'); c.className='cube';
+  Object.entries(CUBE_FACE).forEach(([v,f])=>{ const d=document.createElement('div'); d.className='cf '+f;
+    for(let i=0;i<9;i++){ const p=document.createElement('i'); if(PIPS[v].includes(i)) p.style.visibility='visible'; d.appendChild(p); } c.appendChild(d); });
+  const sh=document.createElement('span'); sh.className='cubeShadow'; w.append(sh,c); return w; }
+function tumbleInto(host,v,size,done){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ done&&done(); return; }
+  const w=cubeEl(size); host.innerHTML=''; host.appendChild(w);
+  const c=w.querySelector('.cube'), sh=w.querySelector('.cubeShadow');
+  const [ex,ey]=CUBE_END[v], spinX=360*(2+Math.floor(Math.random()*2))*(Math.random()<.5?1:-1), spinY=360*(2+Math.floor(Math.random()*2))*(Math.random()<.5?1:-1);
+  const sx=Math.random()*360, sy=Math.random()*360, D=950+Math.random()*250, dx=(Math.random()*2-1)*size*.6;
+  const rot=(x,y,z)=>`rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z||0}deg)`;
+  c.animate([
+    {transform:`translate3d(${dx}px,${-size*1.6}px,0) ${rot(sx,sy,30)}`,offset:0},
+    {transform:`translate3d(${dx*.4}px,0,0) ${rot(ex+spinX*.55,ey+spinY*.55,10)}`,offset:.42,easing:'ease-out'},
+    {transform:`translate3d(${-dx*.15}px,${-size*.45}px,0) ${rot(ex+spinX*.82,ey+spinY*.82,-6)}`,offset:.62,easing:'ease-in'},
+    {transform:`translate3d(0,0,0) ${rot(ex+spinX*.96,ey+spinY*.96,2)}`,offset:.8,easing:'ease-out'},
+    {transform:`translate3d(0,${-size*.08}px,0) ${rot(ex+spinX,ey+spinY,-1)}`,offset:.9},
+    {transform:`translate3d(0,0,0) ${rot(ex+spinX,ey+spinY,0)}`,offset:1}
+  ],{duration:D,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'});
+  sh.animate([{transform:'scale(.35)',opacity:.15},{transform:'scale(1)',opacity:.45,offset:.42},{transform:'scale(.7)',opacity:.25,offset:.62},{transform:'scale(1)',opacity:.45,offset:.8},{transform:'scale(1)',opacity:.4}],{duration:D,fill:'forwards'});
+  setTimeout(()=>{ done&&done(); },D+40);
+}
+
+
+// centred dice popup: tumble, show the result, close by itself
+let rpTimer=null;
+function closeRollPop(){ const el=$('rollPop'); if(!el.classList.contains('show')) return; clearTimeout(rpTimer); el.classList.add('closing'); document.body.classList.remove('diceRolling'); setTimeout(()=>{ el.classList.remove('show','closing'); $('rpDice').innerHTML=''; },220); const cb=el._cb; el._cb=null; cb&&cb(); }
+function rollPopup(vals,title,resultText,cb){
+  const el=$('rollPop'); clearTimeout(rpTimer); el._cb=cb||null;
+  $('rpRes').classList.remove('show');
+  const box=$('rpDice'); box.innerHTML=''; const size=vals.length>3?56:vals.length>1?66:84; let left=vals.length;
+  el.classList.remove('closing'); el.classList.add('show');
+  vals.forEach((v,i)=>{ const h=document.createElement('span'); h.className='rpHost'; h.style.width=h.style.height=size+'px'; box.appendChild(h);
+    setTimeout(()=>tumbleInto(h,v,size,()=>{ h.innerHTML=''; const d=dieEl(v); d.classList.remove('roll'); d.style.width=d.style.height=size+'px'; h.appendChild(d);
+      if(--left===0){ $('rpRes').classList.add('show'); rpTimer=setTimeout(closeRollPop,900); } }), i*90); });
+}
+$('rollPop').addEventListener('click',()=>{ if($('rpRes').classList.contains('show')) closeRollPop(); });
+
+$('appVer').textContent='Rogue Sidekick · version '+APP_VERSION;
 // ===================== SOUND EFFECTS (synthesised, works offline) =====================
 let soundOn=true; try{ soundOn=localStorage.getItem('sidekick-sound')!=='off'; }catch(e){}
 let AC=null, master=null;
@@ -3134,7 +3228,12 @@ renderSound();
   const _ru=rankUpFx; rankUpFx=function(rank){ if(Math.max(slashUntil,cineUntil)-Date.now()<=0) sfx('rank'); return _ru.call(this,rank); };
   const _cp=castPopup; castPopup=function(k,...r){ sfx(k); return _cp.call(this,k,...r); };
   const _rt=runTravel; runTravel=function(from,to,note,bad,kind){ sfx(kind==='pit'?'pit':'travel'); return _rt.apply(this,arguments); };
-  const _sr=showRoll; showRoll=function(chains,attack,label,fresh){ if(fresh && fresh.length) sfx('dice'); return _sr.apply(this,arguments); };
+  const _sr=showRoll; showRoll=function(chains,attack,label,fresh){ if(fresh && fresh.length) sfx('dice'); const r=_sr.apply(this,arguments);
+    if(!realDice() && fresh && fresh.length){ const vals=fresh.map(i=>{ const c=chains[i]; return c[c.length-1]; });
+      const tot=$('diceTotal').textContent, lbl=$('diceLbl').textContent;
+      document.querySelectorAll('#faces .die.roll').forEach(d=>d.classList.remove('roll'));
+      rollPopup(vals, attack?'Attack roll':'Roll', r&&r.allMiss ? 'Miss!' : (r? r.total+' damage':'Rolled')); }
+    return r; };
   const _ft=flipTo; flipTo=function(){ sfx('page'); return _ft.apply(this,arguments); };
   $('roomRoll').addEventListener('click',()=>sfx('dice'));
   $('mapSpells').addEventListener('click',e=>{ const b=e.target.closest('[data-mspell]'); if(b && !b.disabled) sfx('gain'); });
