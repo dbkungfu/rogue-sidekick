@@ -8,6 +8,10 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 
 ![Night mode](docs/preview-dark.png)
 
+**A monster fight, start to finish:**
+
+<img src="docs/fight.gif" alt="Animated monster fight: tap Fight monster, roll the dice, deal damage, victory" width="260">
+
 > **You still need the Mini Rogue cards.** This app replaces the character card; play the dungeon cards as usual.
 
 > Rogue Sidekick is fan-made and is not affiliated with or endorsed by the designers or publishers of Mini Rogue. The app follows the original 9-card print-and-play rules; all art in the app is original.
@@ -64,6 +68,7 @@ manifest.webmanifest    makes the app installable
 sw.js                   service worker for offline play
 icons/                  app icons
 docs/preview.png        screenshot used in this README
+docs/fight.gif          animated monster fight used in this README
 LICENSE.md              license terms (free for non-commercial use)
 ```
 

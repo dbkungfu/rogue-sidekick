@@ -1796,7 +1796,9 @@ function renderBattle(){
   const open = !!state.enemy && state.hp>0;
   const el=$('battle');
   if(open && !battleWasOpen){ el.classList.remove('closing'); el.classList.add('show'); document.body.classList.add('inBattle'); el.querySelector('.bScroll').scrollTop=0; }
-  if(!open && battleWasOpen){ el.classList.add('closing'); setTimeout(()=>{ if(!(state.enemy&&state.hp>0)){ el.classList.remove('show','closing'); document.body.classList.remove('inBattle'); } },350); }
+  if(!open && battleWasOpen){ const wait=Math.max(0,(typeof slashUntil!=='undefined'?slashUntil:0)-Date.now());
+    setTimeout(()=>{ if(state.enemy&&state.hp>0) return; el.classList.add('closing');
+      setTimeout(()=>{ if(!(state.enemy&&state.hp>0)){ el.classList.remove('show','closing'); document.body.classList.remove('inBattle'); renderFoe(); } },350); }, wait); }
   battleWasOpen=open;
   const d=DIFFS[state.difficulty]?state.difficulty:'normal';
   if($('bAv').dataset.d!==d){ $('bAv').innerHTML=AVATARS[d].svg; $('bAv').dataset.d=d; }
@@ -2311,6 +2313,7 @@ function openInfo(){
 }
 function renderFoe(){
   const box=$('foeBox'), e=state.enemy, L=lvl();
+  if(!e && $('battle').classList.contains('show')) return; // keep the beaten foe on screen while the popup closes
   box.closest('.card').classList.toggle('noFoe', !e);
   if(!e){
     box.innerHTML=`<div class="foeIdle"><div class="idlePic" aria-hidden="true">${MONSTER_SVG}</div><div><b>No enemy right now</b><p>When your room card shows a monster, tap <em>Fight monster</em> on the Map page.</p></div></div>
