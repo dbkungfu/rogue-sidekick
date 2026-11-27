@@ -1,0 +1,72 @@
+# Rogue Sidekick
+
+**An unofficial companion app for Mini Rogue.**
+
+Rogue Sidekick replaces the character card while you play the Mini Rogue solo dungeon game. It tracks your hero's HP, Armor, Food, Gold, XP and rank, your spells and where you are in the dungeon, and it runs combat against monsters and bosses with dice, cinematic battle scenes and a storybook cut-paper look.
+
+![Preview](docs/preview.png)
+
+![Night mode](docs/preview-dark.png)
+
+> **You still need the Mini Rogue cards.** This app replaces the character card; play the dungeon cards as usual.
+
+> Rogue Sidekick is fan-made and is not affiliated with or endorsed by the designers or publishers of Mini Rogue. The app follows the original 9-card print-and-play rules; all art in the app is original.
+
+## How to play
+
+1. **Pick a hero:** Stats → New run. You start on the Map.
+2. **Play your room card:** use Room roll or Gain a spell on the Map (one spell and one monster fight per area). Update Gold, Food and HP on Stats.
+3. **Fight monsters:** Map → Fight monster opens the battle screen. Bosses start on their own. Cast spells in battle.
+4. **Roll and hit:** tap your dice faces, then Deal damage.
+5. **Move on:** Map → Next area (uses 1 Food). Beating a boss moves you on automatically.
+6. **Oops?** Tap Undo.
+
+## Features
+
+- **Hero picker:** Knight (Casual), Adventurer (Normal), Rogue (Hard) or Doomed (Impossible), each with its own starting stats.
+- **Combat:** monster and boss fights. You roll one attack die per rank; a 1 misses, a 6 offers an optional bonus die, and any die can be rerolled for 2 HP or 1 XP.
+- **Dice modes:** **My dice** (the default) lets you roll your physical dice and tap in the results; **In-app** rolls them for you.
+- **Spells:** Fire, Ice, Poison and Heal. You can hold up to 2 (duplicates allowed), and cast or drop them.
+- **Ranks:** XP resets after each rank-up (6, 12 and 18 XP). Losing XP at 0 drops a rank, and extra XP at Rank IV heals HP.
+- **Dungeon:** a Map page with all 14 areas over 5 levels and a boss at the end of each level. **Next area** uses 1 Food (or costs 2 HP if you're starving), and a **Pit** drops you to the area directly below on the next level. Like the board game, you can't leave a fight, and you must beat each boss to move on.
+- **Extras:** a built-in how-to guide, a run log, undo, page-turn tabs, a day/night theme toggle (it follows your phone's setting until you choose).
+
+## Run it locally
+
+1. Download or clone this repository.
+2. Open the folder and double-click `index.html`.
+3. It opens in your web browser and is ready to play. Your progress is saved in that browser.
+
+## Play on your phone
+
+Phones work best when the app is opened from a web address rather than as a file. Host it online with one of the options below, open the link in Chrome on your phone, then tap **⋮ → Install app** (or **Add to Home screen**). It then gets its own icon, opens full-screen and works offline.
+
+> These are just two free options that work well; this project is not affiliated with GitHub or Netlify.
+
+### GitHub Pages
+
+1. Create a new repository on GitHub and upload all the files in this folder (including the hidden `.github` folder).
+2. In the repository, open **Settings → Pages**.
+3. Under **Source**, choose **GitHub Actions**. The included workflow publishes the site for you.
+4. After a minute or two, your link appears at the top of that page, usually `https://<your-username>.github.io/<repo-name>/`.
+
+### Netlify
+
+1. Sign in to Netlify and go to **Add new site → Deploy manually** (Netlify Drop).
+2. Drag this whole folder onto the upload area.
+3. Netlify gives you a link straight away; you can rename it in **Site settings**.
+
+## Project structure
+
+```
+index.html              the app (HTML, CSS and JavaScript in one file)
+manifest.webmanifest    makes the app installable
+sw.js                   service worker for offline play
+icons/                  app icons
+docs/preview.png        screenshot used in this README
+LICENSE.md              license terms (free for non-commercial use)
+```
+
+## License
+
+Rogue Sidekick is **free for non-commercial use**. You may use, share and modify it for personal, hobby, educational and other non-commercial purposes, but you may not sell it or use it commercially. It is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0); see [LICENSE.md](LICENSE.md) for details.
