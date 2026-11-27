@@ -1281,6 +1281,361 @@ html[data-theme="dark"] .rrText b{color:#CDB2FF}
   .dgWrap .link{width:7px}
   .areaRow.side .areaBtn{font-size:13px}
 }
+
+/* top stats: filled icons + tiny labels */
+.status .st{flex-direction:column;gap:0;height:auto;min-height:44px;padding:4px 2px 3px}
+.stTop{display:flex;align-items:center;justify-content:center;gap:4px;line-height:1}
+.stTop svg{flex:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
+.st .stLab{font-size:8.5px;font-weight:800;letter-spacing:.09em;line-height:1;margin-top:2px;opacity:.85;color:#fff}
+.st.gd .stLab{color:#5A3A00}
+.st b{line-height:1.05}
+
+/* top stats: coloured icons, no chip backgrounds */
+.status .st{background:none!important;box-shadow:none!important;animation:none}
+.status .st::before,.status .st::after{display:none!important}
+.status .st b{color:var(--ink)!important;font-size:19px}
+.status .st .stLab{color:var(--sub)!important;opacity:1}
+.status .stTop svg{width:21px;height:21px;filter:none}
+.status .st.hp svg{color:#E4572E}.status .st.ar svg{color:#4C8FD6}.status .st.fd svg{color:#4FAE5E}.status .st.gd svg{color:#E3A21A}.status .st.xp svg{color:#8E5CC7}
+html[data-theme="dark"] .status .st b{color:#FFF7E8!important}
+html[data-theme="dark"] .status .st.gd svg{color:#F2B84B}html[data-theme="dark"] .status .st.xp svg{color:#B48CEB}html[data-theme="dark"] .status .st.ar svg{color:#6FA8E8}
+.status .st.hp.low svg{animation:lowPulse 1s ease-in-out infinite}
+.status .st.hp.low b{color:#E4572E!important}
+
+/* map: SLAIN stamp on the fight button once the area's monster is beaten */
+.fightBtn .slainStamp{display:none}
+.fightBtn.done{opacity:1!important}
+.fightBtn.done:disabled{opacity:1}
+.fightBtn.done > :not(.slainStamp){opacity:.55}
+.fightBtn.done .fbTxt{visibility:hidden}
+.fightBtn.done{--pc:#B7A58F}
+html[data-theme="dark"] .fightBtn.done{--pc:#4A3F66}
+.fightBtn.done .fbPic{filter:grayscale(1)}
+.fightBtn.done .slainStamp{display:block;position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) rotate(-9deg);
+  padding:2px 16px 0;border:4px solid #C0392B;border-radius:10px 8px 11px 9px;color:#C0392B;background:rgba(255,248,236,.92);
+  font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:30px;letter-spacing:.14em;line-height:1.15;
+  box-shadow:0 3px 0 rgba(0,0,0,.18);animation:stampIn .45s cubic-bezier(.3,1.6,.5,1)}
+html[data-theme="dark"] .fightBtn.done .slainStamp{background:rgba(43,33,64,.92);color:#FF7A6B;border-color:#FF7A6B}
+@keyframes stampIn{from{transform:translate(-50%,-50%) rotate(-9deg) scale(2.2);opacity:0}to{transform:translate(-50%,-50%) rotate(-9deg) scale(1);opacity:1}}
+
+/* ===== book page turn ===== */
+.leafStage{position:fixed;inset:0;z-index:14;pointer-events:none;perspective:1700px;perspective-origin:50% 45%;overflow:hidden}
+.leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transform-origin:left center;will-change:transform}
+.leaf.fwd{animation:leafFwd .72s cubic-bezier(.4,.05,.3,1) forwards}
+.leaf.bwd{transform:rotateY(-180deg);animation:leafBwd .72s cubic-bezier(.4,.05,.3,1) forwards}
+@keyframes leafFwd{0%{transform:rotateY(0)}12%{transform:rotateY(-8deg) skewY(-1deg)}100%{transform:rotateY(-180deg)}}
+@keyframes leafBwd{0%{transform:rotateY(-180deg)}88%{transform:rotateY(-6deg) skewY(-.8deg)}100%{transform:rotateY(0)}}
+.leafFace{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--tex),#F6E9D0;box-shadow:inset -14px 0 22px -14px rgba(90,60,20,.35)}
+html[data-theme="dark"] .leafFace{background:var(--tex),#241D40;box-shadow:inset -14px 0 22px -14px rgba(0,0,0,.6)}
+.leafFace.front{border-radius:0 14px 14px 0}
+.backFace{transform:rotateY(180deg);border-radius:14px 0 0 14px;
+  background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(120,85,40,.12) 70%,rgba(90,60,20,.3)),var(--tex),#EAD9B8}
+html[data-theme="dark"] .backFace{background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(0,0,0,.25) 70%,rgba(0,0,0,.45)),var(--tex),#2C2450}
+.backFace::after{content:"";position:absolute;inset:28px 22px;border:2px dashed rgba(120,85,40,.18);border-radius:16px}
+.leafShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.05) 35%,rgba(255,255,255,.18) 80%,rgba(0,0,0,.18));opacity:0}
+.leaf.fwd .leafShade{animation:shadeIn .72s ease-in forwards}
+.leaf.bwd .leafShade{animation:shadeOut .72s ease-out forwards}
+@keyframes shadeIn{to{opacity:1}}
+@keyframes shadeOut{from{opacity:1}to{opacity:0}}
+.leafClone{animation:none!important;transform:none!important}
+.leafClone *{animation:none!important}
+/* soft shadow the turning page casts on the page below */
+.leafGround{position:absolute;top:0;bottom:0;left:-30%;width:130%;background:linear-gradient(90deg,transparent,rgba(40,20,0,.26) 22%,transparent 50%);opacity:0}
+.leafGround.fwd{animation:groundF .72s ease-in-out forwards}
+.leafGround.bwd{animation:groundB .72s ease-in-out forwards}
+@keyframes groundF{0%{opacity:0;transform:translateX(70%)}40%{opacity:.9}100%{opacity:0;transform:translateX(0)}}
+@keyframes groundB{0%{opacity:0;transform:translateX(0)}60%{opacity:.9}100%{opacity:0;transform:translateX(70%)}}
+@media (prefers-reduced-motion:reduce){.leafStage{display:none}}
+
+/* old-book look for the turning page */
+.leafFace{background:
+   radial-gradient(ellipse 22% 16% at var(--sx,30%) var(--sy,40%),rgba(140,90,30,.16),rgba(140,90,30,.05) 60%,transparent 72%),
+   radial-gradient(circle at 82% 88%,rgba(120,70,20,.14),transparent 22%),
+   radial-gradient(circle at 12% 8%,rgba(120,70,20,.12),transparent 18%),
+   radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(110,65,20,.32) 100%),
+   var(--tex),#ECDDB8!important;
+  box-shadow:inset 0 0 38px rgba(105,60,15,.38),inset -18px 0 26px -16px rgba(80,45,10,.45)!important}
+.leafFace.front,.backFace{border-radius:0}
+.leafFace.front::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent 88%,rgba(120,70,20,.22) 97%,rgba(90,50,10,.4));mix-blend-mode:multiply}
+.leafClone{filter:sepia(.35) saturate(.8) contrast(.96)}
+.backFace{background:
+   radial-gradient(ellipse 20% 14% at var(--sx,60%) var(--sy,30%),rgba(140,90,30,.18),transparent 70%),
+   linear-gradient(90deg,rgba(80,45,10,.35),rgba(255,240,210,.15) 22%,transparent 60%,rgba(80,45,10,.18)),
+   radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(110,65,20,.35) 100%),
+   var(--tex),#E3CFA3!important}
+.backFace::after{inset:34px 28px;border:0;border-top:2px solid rgba(110,70,25,.16);border-bottom:2px solid rgba(110,70,25,.16);border-radius:0;
+  background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(110,70,25,.07) 22px 24px)}
+html[data-theme="dark"] .leafFace{filter:brightness(.62) saturate(.9)}
+.leafShade{background:linear-gradient(90deg,rgba(60,30,0,.32),rgba(60,30,0,.06) 35%,rgba(255,235,190,.16) 80%,rgba(60,30,0,.22))!important}
+
+.leafFace.front::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:multiply;
+  background:
+   radial-gradient(ellipse 30% 18% at var(--sx,30%) var(--sy,40%),rgba(170,120,50,.28),rgba(170,120,50,.1) 55%,transparent 72%),
+   radial-gradient(circle at 78% 18%,rgba(160,105,40,.18),transparent 16%),
+   radial-gradient(circle at 25% 85%,rgba(160,105,40,.2),transparent 20%),
+   radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(150,95,35,.45) 100%)}
+
+/* old-book page: theme colours + curled corners */
+.leafStage{--pg:#ECDDB8;--pgB:#E3CFA3;--flapA:#F7EBCB;--flapB:#D9C190;--flapC:#BFA271;--stain:rgba(150,95,35,.45);--pgInk:rgba(110,70,25,.16)}
+html[data-theme="dark"] .leafStage{--pg:#2E2646;--pgB:#272040;--flapA:#4A3F6C;--flapB:#3A3157;--flapC:#251E3B;--stain:rgba(8,4,20,.6);--pgInk:rgba(200,180,255,.08)}
+.leafFace{background:
+   radial-gradient(ellipse 22% 16% at var(--sx,30%) var(--sy,40%),rgba(140,90,30,.16),rgba(140,90,30,.05) 60%,transparent 72%),
+   radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(110,65,20,.32) 100%),
+   var(--tex),var(--pg)!important}
+.backFace{background:
+   radial-gradient(ellipse 20% 14% at var(--sx,60%) var(--sy,30%),rgba(140,90,30,.18),transparent 70%),
+   linear-gradient(90deg,rgba(80,45,10,.35),rgba(255,240,210,.15) 22%,transparent 60%,rgba(80,45,10,.18)),
+   radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(110,65,20,.35) 100%),
+   var(--tex),var(--pgB)!important}
+.backFace::after{border-color:var(--pgInk)!important;background:repeating-linear-gradient(180deg,transparent 0 22px,var(--pgInk) 22px 24px)!important}
+html[data-theme="dark"] .leafFace{filter:none!important;box-shadow:inset 0 0 40px rgba(0,0,0,.55),inset -18px 0 26px -16px rgba(0,0,0,.6)!important;
+  background:radial-gradient(ellipse 22% 16% at var(--sx,30%) var(--sy,40%),rgba(0,0,0,.22),transparent 72%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),var(--tex),var(--pg)!important}
+html[data-theme="dark"] .backFace{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.04) 22%,transparent 60%,rgba(0,0,0,.25)),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),var(--tex),var(--pgB)!important}
+html[data-theme="dark"] .leafFace.front::after{mix-blend-mode:multiply;background:radial-gradient(ellipse 30% 18% at var(--sx,30%) var(--sy,40%),rgba(40,25,70,.35),transparent 72%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(10,5,25,.55) 100%)}
+html[data-theme="dark"] .leafFace.front::before{background:linear-gradient(90deg,transparent 88%,rgba(0,0,0,.3) 97%,rgba(0,0,0,.5))}
+html[data-theme="dark"] .leafClone{filter:saturate(.75) brightness(.92)}
+/* the curled flaps */
+.curlLayer{position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.curlLayer.backL{transform:rotateY(180deg)}
+.leafCurl{position:absolute;filter:drop-shadow(-3px -3px 4px rgba(50,25,0,.35))}
+html[data-theme="dark"] .leafCurl{filter:drop-shadow(-3px -3px 5px rgba(0,0,0,.6))}
+.leafCurl.br{right:0;bottom:0;background:linear-gradient(315deg,transparent 50%,var(--flapC) 50%,var(--flapA) 62%,var(--flapB) 85%,var(--flapC));border-radius:0 0 0 calc(var(--cs) * .9)}
+.leafCurl.tr{right:0;top:0;background:linear-gradient(225deg,transparent 50%,var(--flapC) 50%,var(--flapA) 64%,var(--flapB));border-radius:calc(var(--cs) * .9) 0 0 0;filter:drop-shadow(-2px 2px 3px rgba(50,25,0,.3))}
+.leafCurl.bl{left:0;bottom:0;background:linear-gradient(45deg,transparent 50%,var(--flapC) 50%,var(--flapA) 62%,var(--flapB) 85%,var(--flapC));border-radius:0 0 calc(var(--cs) * .9) 0;filter:drop-shadow(3px -3px 4px rgba(50,25,0,.35))}
+.leafCurl.tl{left:0;top:0;background:linear-gradient(135deg,transparent 50%,var(--flapC) 50%,var(--flapA) 64%,var(--flapB));border-radius:0 calc(var(--cs) * .9) 0 0;filter:drop-shadow(2px 2px 3px rgba(50,25,0,.3))}
+
+.leafCurl.br{background:linear-gradient(315deg,transparent 49%,rgba(60,30,0,.35) 50%,var(--flapA) 54%,var(--flapA) 64%,var(--flapB) 82%,var(--flapC))!important;border-radius:0 0 0 calc(var(--cs) * .95)!important}
+.leafCurl.tr{background:linear-gradient(225deg,transparent 49%,rgba(60,30,0,.3) 50%,var(--flapA) 55%,var(--flapB) 85%,var(--flapC))!important}
+.leafCurl.bl{background:linear-gradient(45deg,transparent 49%,rgba(60,30,0,.35) 50%,var(--flapA) 54%,var(--flapA) 64%,var(--flapB) 82%,var(--flapC))!important;border-radius:0 0 calc(var(--cs) * .95) 0!important}
+.leafCurl.tl{background:linear-gradient(135deg,transparent 49%,rgba(60,30,0,.3) 50%,var(--flapA) 55%,var(--flapB) 85%,var(--flapC))!important}
+.leafCurl{filter:drop-shadow(-4px -4px 6px rgba(50,25,0,.45))!important}
+.leafCurl.tr{filter:drop-shadow(-3px 3px 5px rgba(50,25,0,.4))!important}
+.leafCurl.bl{filter:drop-shadow(4px -4px 6px rgba(50,25,0,.45))!important}
+.leafCurl.tl{filter:drop-shadow(3px 3px 5px rgba(50,25,0,.4))!important}
+html[data-theme="dark"] .leafCurl{filter:drop-shadow(-4px -4px 7px rgba(0,0,0,.7))!important}
+
+/* ===== scroll scene page change ===== */
+body.scrolling main .tab:not([hidden]){visibility:hidden}
+.scrollStage{position:fixed;left:0;right:0;z-index:14;pointer-events:none;overflow:visible;
+  --pg:#ECDDB8;--edge:rgba(110,65,20,.35);--rodA:#F6E7C2;--rodB:#D9BE88;--rodC:#A9864F;--knob:#7A4A22;--knobHi:#B07840}
+html[data-theme="dark"] .scrollStage{--pg:#2E2646;--edge:rgba(0,0,0,.55);--rodA:#5A4C80;--rodB:#3B3159;--rodC:#1E1833;--knob:#5B3A1E;--knobHi:#8F6236}
+.scrollSheet{position:absolute;top:0;bottom:0;overflow:hidden;border-radius:4px;
+  background:radial-gradient(ellipse 25% 18% at 30% 40%,rgba(140,90,30,.14),transparent 70%),radial-gradient(circle at 80% 85%,rgba(140,90,30,.12),transparent 22%),var(--tex),var(--pg);
+  box-shadow:inset 0 0 36px var(--edge),0 10px 24px -10px rgba(40,20,0,.45)}
+html[data-theme="dark"] .scrollSheet{background:radial-gradient(ellipse 25% 18% at 30% 40%,rgba(0,0,0,.2),transparent 70%),var(--tex),var(--pg)}
+.scrollClone{animation:none!important;transform:none!important;filter:sepia(.25) saturate(.88)}
+.scrollClone *{animation:none!important}
+html[data-theme="dark"] .scrollClone{filter:saturate(.8) brightness(.94)}
+.scrollAge{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,95,35,.4) 100%),linear-gradient(90deg,rgba(120,70,20,.22),transparent 6%,transparent 94%,rgba(120,70,20,.22))}
+html[data-theme="dark"] .scrollAge{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(5,2,15,.55) 100%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 6%,transparent 94%,rgba(0,0,0,.35))}
+/* the rolled paper + wooden handles */
+.scrollRod{position:absolute;border-radius:12px;
+  background:linear-gradient(180deg,var(--rodC) 0%,var(--rodB) 14%,var(--rodA) 38%,var(--rodB) 62%,var(--rodC) 100%);
+  box-shadow:0 6px 10px -3px rgba(40,20,0,.5),inset 0 0 0 1px rgba(90,55,20,.25)}
+.scrollRod::before,.scrollRod::after{content:"";position:absolute;top:-5px;bottom:-5px;width:16px;border-radius:7px;
+  background:linear-gradient(180deg,var(--knobHi),var(--knob) 55%,#3E230E);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.scrollRod::before{left:-4px}.scrollRod::after{right:-4px}
+/* spiral lines on the roll so it reads as wound paper */
+.scrollRod{background-size:100% 100%}
+.scrollRod > i{display:none}
+.scrollRod.bob{animation:rodBob .14s ease-in-out}
+@keyframes rodBob{50%{transform:translateY(-4px) rotate(-1deg)}}
+.scrollRod.gone{transition:opacity .16s ease,transform .16s ease;opacity:0;transform:translateY(8px) scaleY(.6)}
+@media (prefers-reduced-motion:reduce){.scrollStage{display:none}body.scrolling main .tab:not([hidden]){visibility:visible}}
+
+/* compact Gain a spell */
+#tab-map .mapSpells{padding-top:8px!important;padding-bottom:10px!important}
+#tab-map .mapSpells .cardHead{margin-bottom:6px}
+#tab-map .mapSpells .cardHead h2{font-size:17px}
+#tab-map .mapSpells .cardHead h2::after{display:none}
+#tab-map .msRow{gap:6px}
+#tab-map .msBtn{height:38px;flex-direction:row;gap:5px;font-size:13px}
+#tab-map .msBtn svg{width:16px;height:16px}
+.mapSpells.used #msSub{color:var(--teal);font-weight:700}
+/* New run ribbon in the dock */
+.tabBtn#newRun{background:#C0563F}
+html[data-theme="dark"] .tabBtn#newRun{background:#9C4433}
+
+/* ===== compact Stats page ===== */
+#openMap[hidden]{display:none!important}
+#tab-stats{gap:10px}
+#tab-stats .card{padding-top:12px!important;padding-bottom:12px!important}
+#tab-stats .top{gap:10px;align-items:center;padding:2px 0}
+#tab-stats .top h1{font-size:24px;line-height:1}
+#tab-stats .top .who p{font-size:12px;line-height:1.3;margin-top:2px}
+#tab-stats .crest{width:50px;height:50px}
+#tab-stats .topRight{gap:6px}
+#tab-stats .topRight .mapBtn{height:36px;min-width:36px}
+#hpCard .hero{gap:12px;align-items:center}
+#hpCard .ring{width:104px;height:104px;flex:none}
+#hpCard .ring svg{width:104px;height:104px}
+#hpCard .ring .num b{font-size:38px}
+#hpCard .ring .num small{font-size:11px}
+#hpCard .heroCtl{gap:6px}
+#hpCard .heroCtl .lbl{margin-bottom:0}
+#hpCard .step{height:40px!important}
+#hpCard .step.big{height:32px!important;font-size:14px}
+#tab-stats .tiles{gap:10px}
+#tab-stats .tile{padding:10px 12px!important}
+#tab-stats .tile .lbl{margin-bottom:4px}
+#tab-stats .tile .step{height:38px!important;width:38px!important;min-width:38px}
+#tab-stats .tile .v b,#tab-stats .tile b.val{font-size:28px}
+#tab-stats .xpTop b{font-size:24px}
+#tab-stats .xpTop{margin:2px 0 6px}
+#tab-stats .ranks{gap:6px;margin-top:8px}
+#tab-stats .ranks .rank{height:40px!important;padding:2px 0!important}
+#tab-stats .xpCtl{margin-top:8px;gap:8px}
+#tab-stats .xpCtl .chip{height:38px}
+#tab-stats .cardHead{margin-bottom:6px}
+#tab-stats .slots{gap:8px}
+#tab-stats .slot{min-height:42px!important;height:42px}
+#tab-stats .learnH{margin:8px 2px 6px}
+#tab-stats .learn{gap:6px}
+#tab-stats .learn button{height:38px!important}
+
+#tab-stats .xpTop{display:flex;align-items:center;gap:8px}
+#tab-stats .xpTop .xpCtl{margin:0 0 0 auto;display:flex;gap:6px}
+#tab-stats .xpTop .xpCtl .chip{height:36px;padding:0 12px;min-width:0}
+#tab-stats .tile.full{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+#tab-stats .tile.full .lbl{margin:0}
+#tab-stats .tile.full .track{grid-column:1/-1;margin-top:6px}
+
+/* ===== every page is an open scroll ===== */
+main{--pg:#ECDDB8;--edge:rgba(110,65,20,.32);--rodA:#F6E7C2;--rodB:#D9BE88;--rodC:#A9864F;--knob:#7A4A22;--knobHi:#B07840}
+html[data-theme="dark"] main{--pg:#2E2646;--edge:rgba(0,0,0,.55);--rodA:#5A4C80;--rodB:#3B3159;--rodC:#1E1833;--knob:#5B3A1E;--knobHi:#8F6236}
+main > .tab,.scrollStage .scrollClone{position:relative;padding:18px 10px 22px;margin:10px -6px 14px;border-radius:5px;
+  background:radial-gradient(ellipse 30% 14% at 25% 30%,rgba(140,90,30,.12),transparent 70%),radial-gradient(ellipse 26% 12% at 78% 72%,rgba(140,90,30,.1),transparent 70%),
+    linear-gradient(90deg,rgba(120,70,20,.16),transparent 5%,transparent 95%,rgba(120,70,20,.16)),var(--tex),var(--pg);
+  box-shadow:inset 0 0 34px var(--edge),0 12px 26px -14px rgba(40,20,0,.5)}
+html[data-theme="dark"] main > .tab,html[data-theme="dark"] .scrollStage .scrollClone{background:radial-gradient(ellipse 30% 14% at 25% 30%,rgba(0,0,0,.18),transparent 70%),linear-gradient(90deg,rgba(0,0,0,.3),transparent 5%,transparent 95%,rgba(0,0,0,.3)),var(--tex),var(--pg)}
+main > .tab::before,main > .tab::after{content:"";position:absolute;left:-12px;right:-12px;height:24px;z-index:2;pointer-events:none;border-radius:10px;
+  background:
+    linear-gradient(180deg,var(--knobHi),var(--knob) 55%,#3E230E) left center/15px 34px no-repeat,
+    linear-gradient(180deg,var(--knobHi),var(--knob) 55%,#3E230E) right center/15px 34px no-repeat,
+    linear-gradient(180deg,var(--rodC) 0%,var(--rodB) 14%,var(--rodA) 40%,var(--rodB) 64%,var(--rodC) 100%) center/calc(100% - 22px) 100% no-repeat;
+  filter:drop-shadow(0 4px 4px rgba(40,20,0,.35))}
+main > .tab::before{top:-12px}
+main > .tab::after{bottom:-12px}
+/* the scroll scene: clone carries its own parchment, the moving roll replaces its static rolls */
+.scrollSheet{background:none!important;box-shadow:none!important;overflow:hidden}
+.scrollClone::before,.scrollClone::after{display:none!important}
+.scrollClone{box-shadow:inset 0 0 34px var(--edge)!important}
+.scrollStage.fade{transition:opacity .22s ease;opacity:0}
+main{padding-top:6px!important;gap:8px!important}
+
+.scrollRod.fixedTop{z-index:2}
+/* stats: slimmer food/armor and experience */
+#tab-stats .tiles .tile:not(.full){padding:8px 10px!important}
+#tab-stats .tile:not(.full) .lbl{margin-bottom:2px;font-size:14px}
+#tab-stats .tile:not(.full) .row{gap:4px}
+#tab-stats .tile .mini,#tab-stats .tile .step{height:34px!important;width:34px!important;min-width:34px}
+#tab-stats .tile .val span{font-size:26px}
+#tab-stats .tile .track{margin-top:4px}
+#tab-stats .xpTop{margin:0 0 4px}
+#tab-stats .xpTop b{font-size:22px}
+#tab-stats .xpTop .xpCtl .chip{height:32px}
+#tab-stats .xpBar{height:6px;margin:2px 0 0}
+#tab-stats .ranks{margin-top:6px}
+#tab-stats .ranks .rank{height:30px!important;display:flex;align-items:center;justify-content:center;gap:5px}
+#tab-stats .ranks .rank b{font-size:15px;line-height:1}
+#tab-stats .ranks .rank small{font-size:10px;opacity:.8}
+
+/* moving roll drawn exactly like the page's resting rolls, so the hand-off is seamless */
+.scrollRod{border-radius:10px!important;box-shadow:none!important;
+  background:
+    linear-gradient(180deg,var(--knobHi),var(--knob) 55%,#3E230E) left center/15px 100% no-repeat,
+    linear-gradient(180deg,var(--knobHi),var(--knob) 55%,#3E230E) right center/15px 100% no-repeat,
+    linear-gradient(180deg,var(--rodC) 0%,var(--rodB) 14%,var(--rodA) 40%,var(--rodB) 64%,var(--rodC) 100%) center/calc(100% - 22px) 100% no-repeat!important;
+  filter:drop-shadow(0 4px 4px rgba(40,20,0,.35))}
+.scrollRod::before,.scrollRod::after{display:none!important}
+.scrollStage .scrollClone{filter:none!important}
+.scrollAge{display:none!important}
+
+/* new run: dice choice */
+.nrDiceH{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:4px 2px 6px}
+.nrDice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.nrOpt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px;text-align:left;border:2px solid transparent;border-radius:14px 11px 13px 12px;
+  background:rgba(43,33,64,.06);color:var(--ink);font:inherit;cursor:pointer}
+.nrOpt b{font-family:'Baloo 2',Nunito,sans-serif;font-size:16px;line-height:1.1}
+.nrOpt small{font-size:12px;line-height:1.3;color:var(--sub)}
+.nrOpt.on{border-color:var(--plum);background:rgba(142,92,199,.14);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+html[data-theme="dark"] .nrOpt{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .nrOpt.on{background:rgba(180,140,235,.18);border-color:#B48CEB}
+.nrHint{margin:0 2px 8px!important;font-size:12.5px!important;color:var(--sub)}
+.dStats i::before{display:none!important;content:none!important}
+.dStats i{display:inline-flex;align-items:center;gap:3px}
+.dStats i svg{flex:none}
+
+.nrLine{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0;padding:8px 12px;border-radius:12px;background:rgba(43,33,64,.06);font-size:14px;color:var(--sub)}
+.nrLine b{color:var(--ink)}
+html[data-theme="dark"] .nrLine{background:rgba(255,255,255,.06)}
+.nrChange{border:0;background:none;color:var(--plum);font-weight:800;font-size:14px;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .nrChange{color:#C9A8F2}
+#nrDice{margin-top:8px}
+.nrDice.big{grid-template-columns:1fr;gap:10px;margin:6px 0 10px}
+.nrDice.big .nrOpt{padding:14px 16px}
+.nrDice.big .nrOpt b{font-size:20px}
+.nrDice.big .nrOpt small{font-size:14px}
+#nrStep2 .nrOpt.on{border-color:var(--plum)}
+
+/* one attack roll per attack: no free 1d6 inside a fight, Attack locks once rolled */
+.battle #roll1{display:none}
+.battle #rollRank{grid-column:1/-1}
+#rollRank.used{opacity:.55;filter:grayscale(.4)}
+
+/* fallen popup: readable storybook buttons and numbers */
+.overBox .sum b{color:#FFE9D6!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.overBox .sum small{color:#F3C9B8!important}
+.overBox .sum > div{background:rgba(255,255,255,.08)!important}
+.overBox .btns .dockBtn{color:#2B2140!important;--pc:#FFF7E8}
+.overBox .btns #overNew{--pc:#E4572E;color:#fff!important;font-weight:800}
+.overBox .btns #overNew::before{background:var(--tex),#E4572E!important}
+.overBox .btns #overUndo::before{background:var(--tex),#FFF7E8!important}
+.overBox .btns .dockBtn{background:transparent!important;box-shadow:none!important;border:0!important}
+.overBox #overP{color:#F3C9B8!important}
+.overBox .btns #overUndo{opacity:1!important;filter:none!important}
+.overBox .btns #overUndo:disabled{opacity:.6!important}
+
+/* primary ('go') buttons on paper: coloured paper + white text, everywhere */
+.dockBtn.go{color:#fff!important;font-weight:800;background:transparent!important;border:0!important;box-shadow:none!important}
+.dockBtn.go::before{background:var(--tex),#E4572E!important}
+#pickOk{background:transparent!important;border:0!important;color:#2A1A08!important;font-weight:800}
+#pickOk::before{background:var(--tex),#F3C772!important}
+#pickOk:disabled{opacity:.5}
+
+/* spell buttons: deeper paper so white labels read clearly */
+.msBtn::before,.bCast::before{background:var(--tex),color-mix(in srgb,var(--sc) 70%,#1E1530)!important}
+.msBtn,.bCast{text-shadow:0 1px 0 rgba(0,0,0,.25)}
+
+.tabs .in{grid-template-columns:repeat(6,1fr)!important;gap:3px!important}
+.tabBtn{font-size:10.5px!important;padding:0 1px}
+.tabBtn span{white-space:nowrap}
+.tabBtn#helpBtn{background:#6F5A9E}
+html[data-theme="dark"] .tabBtn#helpBtn{background:#5B4887}
+
+/* theme toggle beside (not inside) the stat bar */
+.topRow{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px}
+.topRow .status{position:relative;top:auto;flex:1;min-width:0}
+.topRow .themeBtn{flex:none;width:40px!important;height:40px!important;border-radius:14px 11px 13px 12px}
+.topRow .themeBtn svg{width:18px;height:18px}
+
+.topRow{align-items:stretch}
+.topRow .themeBtn{height:auto!important;align-self:stretch;width:44px!important}
+#hpCard{padding-top:8px!important;padding-bottom:8px!important}
+#hpCard .ring,#hpCard .ring svg{width:88px!important;height:88px!important}
+#hpCard .ring .num b{font-size:32px!important}
+#hpCard .ring .num small{font-size:10px!important}
+#hpCard .heroCtl{gap:5px!important}
+#hpCard .step{height:34px!important}
+#hpCard .step.big{height:28px!important;font-size:13px}
+#hpCard .heroCtl .lbl{font-size:15px}
+.topRow .themeBtn{margin:0!important;transform:none!important;top:auto!important}
+.topRow .themeBtn::before{inset:0!important}
+.topRow .status{margin-top:0!important}
+.topRow{margin-top:-6px}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -1393,12 +1748,15 @@ body.inBattle .dock{visibility:visible}
 
 
 
+  <div class="topRow">
   <div class="status" id="statusBar" role="group" aria-label="Hero stats">
-    <span class="st hp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><b id="sHp">0</b></span>
-    <span class="st ar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/></svg><b id="sAr">0</b></span>
-    <span class="st fd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-7-1.5-7 4c0 4.5 3 9 5 9c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4.5 5-9c0-5.5-5-6-7-4z"/></svg><b id="sFd">0</b></span>
-    <span class="st gd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8"/></svg><b id="sGd">0</b></span>
-    <span class="st xp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg><b id="sXp">I</b></span>
+    <span class="st hp" aria-label="HP"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/><path d="M7.6 8.6a2.4 2.4 0 0 1 2.2-1.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg><b id="sHp">0</b></span><small class="stLab">HP</small></span>
+    <span class="st ar" aria-label="Armor"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.4l8.2 3.3v5.7c0 5.1-3.5 9-8.2 10.9-4.7-1.9-8.2-5.8-8.2-10.9V5.7zM12 5.3v14.3c3.3-1.7 5.4-4.6 5.4-8.2V7.5z"/></svg><b id="sAr">0</b></span><small class="stLab">ARMOR</small></span>
+    <span class="st fd" aria-label="Food"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="15.2" cy="8.8" rx="6.2" ry="5.2" transform="rotate(-45 15.2 8.8)"/><path d="M11 13l-4.8 4.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="4.4" cy="17" r="2"/><circle cx="7" cy="19.6" r="2"/></svg><b id="sFd">0</b></span><small class="stLab">FOOD</small></span>
+    <span class="st gd" aria-label="Gold"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg><b id="sGd">0</b></span><small class="stLab">GOLD</small></span>
+    <span class="st xp" aria-label="Xp"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/></svg><b id="sXp">I</b></span><small class="stLab">XP</small></span>
+  </div>
+  <button class="mapBtn themeBtn" id="themeBtn" aria-label="Switch to dark mode" title="Light / dark"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   </div>
 
   <div class="tab" id="tab-map" hidden>
@@ -1427,13 +1785,12 @@ body.inBattle .dock{visibility:visible}
     </div>
   </section>
   <button class="fightBtn" id="mapFight2">
-    <span class="fbPic" aria-hidden="true" id="fbPic"></span><span class="fbTxt"><b id="fbLabel">Fight monster</b><small id="fbSub"></small></span>
+    <span class="fbPic" aria-hidden="true" id="fbPic"></span><span class="slainStamp" aria-hidden="true">SLAIN</span><span class="fbTxt"><b id="fbLabel">Fight monster</b><small id="fbSub"></small></span>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>
   </button>
   <section class="card mapSpells" aria-labelledby="msH">
     <div class="cardHead"><h2 id="msH">Gain a spell</h2><span id="msSub"></span></div>
     <div class="msRow" id="mapSpells"></div>
-    <p class="msNote" id="msNote"></p>
   </section>
   </div>
   <div class="tab" id="tab-stats" hidden>
@@ -1441,12 +1798,10 @@ body.inBattle .dock{visibility:visible}
     <div class="crest" id="crest" role="img" aria-label="Hero avatar"></div>
     <div class="who">
       <h1>HERO</h1>
-      <p>Dungeon · <span id="diffName">Normal</span> · Lv <span id="lvlNum">1</span> · Area <span id="areaNum">1</span></p>
+      <p><span id="diffName">Normal</span> · Lv <span id="lvlNum">1</span> · Area <span id="areaNum">1</span></p>
     </div>
     <div class="topRight">
       <div class="rankBadge" id="rankBadge">Rank I</div>
-      <button class="mapBtn helpBtn" id="helpBtn" aria-label="How to use Rogue Sidekick" title="How to use"><b aria-hidden="true">?</b></button>
-      <button class="mapBtn themeBtn" id="themeBtn" aria-label="Switch to dark mode" title="Light / dark"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
       <button class="mapBtn" id="openMap" aria-label="Show dungeon map" hidden>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
         Map
@@ -1464,7 +1819,7 @@ body.inBattle .dock{visibility:visible}
       </div>
       <div class="heroCtl">
         <div class="lbl" id="hpLbl">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF5A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#E4572E" aria-hidden="true"><path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/></svg>
           Health
         </div>
         <div class="pair">
@@ -1482,13 +1837,13 @@ body.inBattle .dock{visibility:visible}
   <div class="tiles" id="tiles"></div>
   <section class="card" aria-labelledby="xpH">
     <div class="cardHead"><h2 id="xpH">Experience</h2><span id="xpNext"></span></div>
-    <div class="xpTop"><b id="xpVal">0</b><span id="xpRankTxt"></span></div>
+    <div class="xpTop"><b id="xpVal">0</b><span id="xpRankTxt" hidden></span>
+      <div class="xpCtl">
+        <button class="chip" data-stat="xp" data-d="-1" aria-label="Lose 1 XP">− 1</button>
+        <button class="chip primary" data-stat="xp" data-d="1" aria-label="Gain 1 XP">+ 1 XP</button>
+      </div></div>
     <div class="xpBar" aria-hidden="true"><div id="xpFill"></div></div>
     <div class="ranks" id="ranks"></div>
-    <div class="xpCtl">
-      <button class="chip" data-stat="xp" data-d="-1" aria-label="Lose 1 XP">− 1 XP</button>
-      <button class="chip primary" data-stat="xp" data-d="1" aria-label="Gain 1 XP">+ 1 XP</button>
-    </div>
   </section>
   <section class="card" aria-labelledby="spH" id="spellCard">
     <div class="cardHead"><h2 id="spH">Spells</h2><span id="spCount"></span></div>
@@ -1496,8 +1851,6 @@ body.inBattle .dock{visibility:visible}
     <div class="learnH"><span>Learn a spell</span><span>max 2</span></div>
     <div class="learn" id="learn"></div>
   </section>
-  <button class="dockBtn danger wide" id="newRun">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>New run</button>
   </div>
   <div class="tab" id="tab-log" hidden>
   <div class="sync" id="sync" aria-live="polite"><i></i><span>Saved on this device</span></div>
@@ -1519,13 +1872,25 @@ body.inBattle .dock{visibility:visible}
   <button class="tabBtn" data-tab="map" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></button>
   <button class="tabBtn" data-tab="stats" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Stats</span></button>
   <button class="tabBtn" data-tab="log" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Log</span></button>
+  <button class="tabBtn" id="newRun" aria-label="Start a new run"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>New run</span></button>
+  <button class="tabBtn" id="helpBtn" aria-label="How to use Rogue Sidekick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>How to</span></button>
 </div></nav>
 
 <div class="scrim" id="scrim">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH">
+    <div id="nrStep1">
     <h3 id="sheetH">Choose your hero</h3>
-    <p>Tap a hero to begin a fresh run. (Undo brings your old run back.)</p>
+    <p class="nrHint">Tap a hero to begin. (Undo brings your old run back.)</p>
     <div class="diffs" id="diffs"></div>
+    </div>
+    <div id="nrStep2" hidden>
+      <h3>How will you roll the dice?</h3>
+      <p class="nrHint">You can change it later with the In-app / My dice switch in a fight.</p>
+      <div class="nrDice big" id="nrDice2" role="radiogroup" aria-label="How to roll dice">
+        <button class="nrOpt" data-mode="app" role="radio"><b>🎲 In-app</b><small>The app rolls the dice for you.</small></button>
+        <button class="nrOpt" data-mode="real" role="radio"><b>✋ My dice</b><small>Roll real dice, then tap the faces you got.</small></button>
+      </div>
+    </div>
     <div class="btns one">
       <button class="dockBtn" id="cancelRun">Cancel</button>
       <button class="dockBtn go" id="okRun" hidden>Start new run</button>
@@ -1540,7 +1905,7 @@ body.inBattle .dock{visibility:visible}
       <div><b>You still need the Mini Rogue cards.</b><p>This app replaces the character card. Play the dungeon cards as usual.</p></div>
     </div>
     <ol class="steps">
-      <li><span class="hn">1</span><div><b>Pick a hero</b><p><em>Stats → New run</em>, then you start on the Map.</p></div></li>
+      <li><span class="hn">1</span><div><b>Pick a hero</b><p>Tap <em>New run</em> and pick a hero. First time, choose <em>In-app</em> or <em>My dice</em>.</p></div></li>
       <li><span class="hn">2</span><div><b>Play your room card</b><p>Use <em>Room roll</em> or <em>Gain a spell</em> on the Map. Update Gold, Food and HP on <em>Stats</em>.</p></div></li>
       <li><span class="hn">3</span><div><b>Fight monsters</b><p><em>Map → Fight monster</em> opens the battle. Bosses start on their own.</p></div></li>
       <li><span class="hn">4</span><div><b>Roll and hit</b><p>Tap your dice faces, then <em>Deal damage</em>.</p></div></li>
@@ -1665,10 +2030,11 @@ body.inBattle .dock{visibility:visible}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const ICO={hp: `<path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/><path d="M7.6 8.6a2.4 2.4 0 0 1 2.2-1.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`, armor: `<path fill-rule="evenodd" d="M12 2.4l8.2 3.3v5.7c0 5.1-3.5 9-8.2 10.9-4.7-1.9-8.2-5.8-8.2-10.9V5.7zM12 5.3v14.3c3.3-1.7 5.4-4.6 5.4-8.2V7.5z"/>`, food: `<ellipse cx="15.2" cy="8.8" rx="6.2" ry="5.2" transform="rotate(-45 15.2 8.8)"/><path d="M11 13l-4.8 4.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="4.4" cy="17" r="2"/><circle cx="7" cy="19.6" r="2"/>`, gold: `<path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>`, xp: `<path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`};
 const TILES = [
-  {key:'food', name:'Food', min:0, max:8, start:6, color:'#5BBF6A', icon:'<path d="M12 7c-2-2-7-1.5-7 4c0 4.5 3 9 5 9c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4.5 5-9c0-5.5-5-6-7-4z"/><path d="M12 7c0-2 1-3.5 3-4"/>'},
-  {key:'armor', name:'Armor', min:0, max:5, start:3, color:'#5B9BF8', icon:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/>'},
-  {key:'gold', name:'Gold', min:0, max:20, start:2, color:'#F2B45C', full:true, icon:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8"/>'}
+  {key:'food', name:'Food', min:0, max:8, start:6, color:'#5BBF6A', icon:ICO.food},
+  {key:'armor', name:'Armor', min:0, max:5, start:3, color:'#5B9BF8', icon:ICO.armor},
+  {key:'gold', name:'Gold', min:0, max:20, start:2, color:'#F2B45C', full:true, icon:ICO.gold}
 ];
 const DEFS = {hp:{name:'HP',min:0,max:20,start:7}, xp:{name:'XP',min:0,max:99,start:0}, rank:{name:'Rank',min:1,max:4,start:1}};
 TILES.forEach(t=>DEFS[t.key]=t);
@@ -1744,7 +2110,7 @@ const tilesEl=$('tiles');
 TILES.forEach(t=>{
   const el=document.createElement('section');
   el.className='tile'+(t.full?' full':''); el.id='t-'+t.key;
-  el.innerHTML=`<div class="lbl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${t.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.icon}</svg>${t.name}</div>
+  el.innerHTML=`<div class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="${t.color}" style="color:${t.color}" aria-hidden="true">${t.icon}</svg>${t.name}</div>
   <div class="row">
     <button class="mini" data-stat="${t.key}" data-d="-1" aria-label="${t.name} minus 1">−</button>
     <div class="val"><span id="v-${t.key}">0</span><small>/${t.max}</small></div>
@@ -1830,7 +2196,7 @@ function render(){
   renderBattle();
   if($('dgMap')) renderMapTab();
   $('sHp').textContent=state.hp; $('sAr').textContent=state.armor; $('sFd').textContent=state.food; $('sGd').textContent=state.gold;
-  $('sXp').textContent=ROMAN[rankOf()-1]+(NEED[rankOf()-1]!==undefined?' '+state.xp+'/'+NEED[rankOf()-1]:'');
+  $('sXp').textContent=(NEED[rankOf()-1]!==undefined? state.xp+'/'+NEED[rankOf()-1] : 'Max');
   document.querySelector('.st.hp').classList.toggle('low', state.hp>0 && state.hp<=4);
   $('modeApp').setAttribute('aria-pressed',String(!realDice())); $('modeReal').setAttribute('aria-pressed',String(realDice()));
   $('roll1').style.display=realDice()?'none':''; document.querySelector('.diceBtns').classList.toggle('solo',realDice());
@@ -1876,7 +2242,9 @@ function render(){
 
   renderSpells();
   $('diceHint').textContent=`Rank ${ROMAN[rank-1]} rolls ${rank} ${rank>1?'dice':'die'}`;
-  $('rollRank').textContent= realDice() ? `Enter my roll · ${rank} ${rank>1?'dice':'die'}` : `Attack · ${rank} ${rank>1?'dice':'die'}`;
+  const rolled=!!(state.enemy && lastAttack);
+  $('rollRank').disabled=rolled; $('rollRank').classList.toggle('used',rolled);
+  $('rollRank').textContent= rolled ? 'Rolled · deal damage below' : realDice() ? `Enter my roll · ${rank} ${rank>1?'dice':'die'}` : `Attack · ${rank} ${rank>1?'dice':'die'}`;
 
   const log=$('log'); log.innerHTML='';
   const items=state.log.slice(-15).reverse();
@@ -2036,15 +2404,14 @@ function fightBtnMode(){
 }
 function renderMapTab(){
   const fm=fightBtnMode(), fb=$('mapFight2');
-  fb.disabled = fm==='none'||fm==='done'; fb.className='fightBtn '+fm;
+  fb.disabled = fm==='none'||fm==='done'; if(fm==='done') fb.setAttribute('aria-label','Monster slain in this area'); else fb.removeAttribute('aria-label'); fb.className='fightBtn '+fm;
   $('fbPic').innerHTML = (fm==='boss'||(fm==='back'&&state.enemy&&state.enemy.type==='boss')) ? BOSS_SVG : MONSTER_SVG;
-  $('fbLabel').textContent = fm==='done' ? 'Monster fought' : fm==='boss' ? 'Fight the boss' : fm==='back' ? 'Back to the fight' : 'Fight monster';
-  $('fbSub').textContent = fm==='done' ? 'Already fought in this area' : fm==='boss' ? `HP ${BOSS_HP[lvl()-1]} · hits ${BOSS_DMG[lvl()-1]}` : fm==='back' ? `${state.enemy.name} · ${state.enemy.hp}/${state.enemy.max} HP` : fm==='none' ? '' : `HP ${state.area||1} + 1d6 · hits ${MON_DMG[lvl()-1]}`;
+  $('fbLabel').textContent = fm==='done' ? 'Monster defeated' : fm==='boss' ? 'Fight the boss' : fm==='back' ? 'Back to the fight' : 'Fight monster';
+  $('fbSub').textContent = fm==='done' ? 'Done for this area' : fm==='boss' ? `HP ${BOSS_HP[lvl()-1]} · hits ${BOSS_DMG[lvl()-1]}` : fm==='back' ? `${state.enemy.name} · ${state.enemy.hp}/${state.enemy.max} HP` : fm==='none' ? '' : `HP ${state.area||1} + 1d6 · hits ${MON_DMG[lvl()-1]}`;
   { const f=areaFlags(), full=state.spells.length>=MAX_SPELLS, ms=$('mapSpells');
     const lock = f.spell || full || state.hp===0 || !!state.won;
     ms.innerHTML=Object.keys(SPELLS).map(k=>`<button class="msBtn" data-mspell="${k}" style="--sc:${SPELLS[k].color}" ${lock?'disabled':''} aria-label="Gain ${SPELLS[k].name}">${svgI(k,20).replace(/stroke="#[0-9A-Fa-f]+"/,'stroke="#fff"')}<span>${SPELLS[k].name}</span></button>`).join('');
-    $('msSub').textContent = state.spells.length+' / '+MAX_SPELLS+' held';
-    $('msNote').textContent = f.spell ? 'Spell taken in this area.' : full ? 'Spell slots full. Drop one on Stats first.' : 'Pick one if your card gives a spell.';
+    $('msSub').textContent = f.spell ? 'Taken this area' : full ? 'Slots full · drop one on Stats' : state.spells.length+' / '+MAX_SPELLS+' held';
     $('mapSpells').closest('.card').classList.toggle('used', !!f.spell); }
   const A=state.area||1, L=lvl();
   $('dgSub').textContent=`Level ${L} · Area ${A}/${MAX_AREA}`;
@@ -2146,7 +2513,7 @@ async function startFight(type){
   encounterFx(state.enemy);
 }
 function hurtEnemy(n,src){ const e=state.enemy; if(!e) return; e.hp=Math.max(0,e.hp-n); addLog(`${src}: ${e.name} −${n} → ${e.hp}/${e.max}`); }
-function clearDice(){ lastAttack=null; const f=$('faces'); if(f) f.innerHTML='<span class="ghostDie" aria-hidden="true"></span><span class="ghostDie" aria-hidden="true"></span>'; $('diceTotal').textContent=''; $('diceLbl').textContent=''; $('totalBox').classList.remove('miss'); }
+function clearDice(){ lastAttack=null; state.atk=null; const f=$('faces'); if(f) f.innerHTML='<span class="ghostDie" aria-hidden="true"></span><span class="ghostDie" aria-hidden="true"></span>'; $('diceTotal').textContent=''; $('diceLbl').textContent=''; $('totalBox').classList.remove('miss'); }
 function checkVictory(){
   const e=state.enemy; if(!e||e.hp>0) return false;
   state.enemy=null; clearDice();
@@ -2278,7 +2645,7 @@ function dealDamage(){
   let total=dmg;
   if(e.poisoned && e.hp>0){ hurtEnemy(5,'Poison'); total+=5; }
   slashFx(total, e.hp>0 ? `${e.name} · ${e.hp} / ${e.max} HP left${e.poisoned&&dmg?' (incl. +5 poison)':''}` : `${e.name} is slain!`);
-  lastAttack=null;
+  lastAttack=null; state.atk=null;
   if(!checkVictory()){ enemyTurn(); if(state.enemy && state.hp>0) recapFx(heroBefore,state.hp,foeBefore,state.enemy); }
   save(); render();
 }
@@ -2419,20 +2786,45 @@ function showTab(t, instant){
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 // page turn: the old page lifts and turns away like a book page, then the new page settles in
 function flipTo(from,to){
+  // scroll scene: the page rolls up into a scroll, then a new scroll is pulled down and read
   flipping=true;
-  const fwd=TAB_ORDER.indexOf(to)>TAB_ORDER.indexOf(from);
   const oldP=$('tab-'+from), newP=$('tab-'+to);
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===to)));
-  oldP.classList.add(fwd?'turnOutF':'turnOutB');
   try{ navigator.vibrate && navigator.vibrate(12); }catch(e){}
-  setTimeout(()=>{
-    oldP.classList.remove('turnOutF','turnOutB');
-    curTab=to; try{ localStorage.setItem('dungeon-tab',to); }catch(e){}
-    TAB_ORDER.forEach(k=>{ $('tab-'+k).hidden = k!==to; });
-    window.scrollTo({top:0});
-    newP.classList.add(fwd?'turnInF':'turnInB');
-    setTimeout(()=>{ newP.classList.remove('turnInF','turnInB'); flipping=false; if(pendingTab && pendingTab!==curTab){ const n=pendingTab; pendingTab=null; showTab(n); } else pendingTab=null; },380);
-  },330);
+  window.scrollTo({top:0});
+  const main=oldP.parentElement, mr=main.getBoundingClientRect(), r=oldP.getBoundingClientRect();
+  const sbB=Math.max(0,$('statusBar').getBoundingClientRect().bottom+4);
+  const dk=document.querySelector('.dock'), dkT=dk?dk.getBoundingClientRect().top+4:innerHeight;
+  const H=Math.max(200,dkT-sbB), L=r.left, W=r.width;
+  const stage=document.createElement('div'); stage.className='scrollStage'; stage.setAttribute('aria-hidden','true');
+  stage.style.top=sbB+'px'; stage.style.height=H+'px';
+  const sheet=document.createElement('div'); sheet.className='scrollSheet'; sheet.style.left=L+'px'; sheet.style.width=W+'px';
+  const rod=document.createElement('div'); rod.className='scrollRod'; rod.style.left=(L-12)+'px'; rod.style.width=(W+24)+'px';
+  const T0=Math.max(0,r.top-sbB);
+  const topRod=document.createElement('div'); topRod.className='scrollRod fixedTop'; topRod.style.left=(L-12)+'px'; topRod.style.width=(W+24)+'px'; topRod.style.top=(T0-12)+'px'; topRod.style.height='24px';
+  stage.append(sheet,rod,topRod); document.body.appendChild(stage);
+  const fill=src=>{ sheet.innerHTML=''; const c=src.cloneNode(true); c.hidden=false; c.querySelectorAll('[hidden]').forEach(el=>el.remove()); c.setAttribute('aria-hidden','true'); c.inert=true;
+    c.classList.add('scrollClone'); c.style.cssText=`position:absolute;left:${r.left-L}px;top:${r.top-sbB}px;width:${r.width}px;margin:0;pointer-events:none`; sheet.appendChild(c);
+    const age=document.createElement('div'); age.className='scrollAge'; sheet.appendChild(age); };
+  const swap=()=>{ curTab=to; try{ localStorage.setItem('dungeon-tab',to); }catch(e){} TAB_ORDER.forEach(k=>{ $('tab-'+k).hidden = k!==to; }); window.scrollTo({top:0}); };
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, easeOut=t=>1-Math.pow(1-t,3);
+  let span=H-T0; const pageSpan=()=>{ const c=sheet.querySelector('.scrollClone'); return Math.max(60,Math.min(H-T0,(c?c.offsetHeight:H))); };
+  const place=(open,thick)=>{ const y=Math.round(T0+open*span); sheet.style.clipPath=`inset(0 0 ${H-y}px 0)`; rod.style.height=thick+'px'; rod.style.top=(y-thick/2)+'px'; rod.style.opacity = open<.02 ? 0 : 1; };
+  const run=(dur,step,next)=>{ const t0=performance.now(); const f=now=>{ const t=Math.min(1,(now-t0)/dur); step(t); if(t<1) requestAnimationFrame(f); else next(); }; requestAnimationFrame(f); };
+  fill(oldP); span=pageSpan(); document.body.classList.add('scrolling'); place(1,24);
+  let done=false;
+  const finish=()=>{ if(done) return; done=true; swap(); document.body.classList.remove('scrolling'); stage.remove(); flipping=false;
+    if(pendingTab && pendingTab!==curTab){ const n=pendingTab; pendingTab=null; showTab(n); } else pendingTab=null; };
+  // 1) roll up: the paper winds onto the rod, which climbs and thickens
+  run(360, t=>{ const e=ease(t); place(1-e, 24+e*8); rod.style.setProperty('--spin',(e*-720)+'deg'); }, ()=>{
+    sheet.style.clipPath='inset(0 0 100% 0)'; fill(newP); span=pageSpan(); rod.classList.add('bob');
+    // 2) the messenger holds the rolled scroll, then pulls it down to read
+    setTimeout(()=>{ rod.classList.remove('bob');
+      run(520, t=>{ const e=easeOut(t); place(e, 32-e*8); rod.style.setProperty('--spin',(e*720)+'deg'); }, ()=>{
+        finish(); });
+    },140);
+  });
+  setTimeout(finish,2200);
 }
 showTab(curTab,true);
 $('rankUp').addEventListener('click',closeRankUp);
@@ -2459,9 +2851,9 @@ const scrim=$('scrim');
 function renderDiffs(){ const el=$('diffs'); el.innerHTML='';
   Object.entries(DIFFS).forEach(([k,d])=>{ const b=document.createElement('button'); b.className='diff'; b.setAttribute('aria-pressed',String(k===pickDiff));
     b.setAttribute('aria-label',`${AVATARS[k].title}, ${d.name}: HP ${d.hp}, Armor ${d.armor}, Gold ${d.gold}, Food ${d.food}`);
-    b.innerHTML=`<span class="av" aria-hidden="true">${AVATARS[k].svg}</span><b>${AVATARS[k].title}</b><em>${d.name}</em><span class="dStats" aria-hidden="true"><i class="h">${d.hp}</i><i class="a">${d.armor}</i><i class="g">${d.gold}</i><i class="f">${d.food}</i></span>`;
-    b.onclick=()=>{ pickDiff=k; renderDiffs(); b.classList.add('chosen'); setTimeout(()=>$('okRun').click(),260); }; el.appendChild(b); }); }
-function openNewRun(){ pickDiff=state.difficulty||'normal'; renderDiffs(); scrim.classList.add('show'); const c=$('diffs').querySelector('[aria-pressed="true"]'); (c||$('cancelRun')).focus(); }
+    b.innerHTML=`<span class="av" aria-hidden="true">${AVATARS[k].svg}</span><b>${AVATARS[k].title}</b><em>${d.name}</em><span class="dStats" aria-hidden="true"><i class="h"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.hp}</svg>${d.hp}</i><i class="a"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.armor}</svg>${d.armor}</i><i class="g"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.gold}</svg>${d.gold}</i><i class="f"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">${ICO.food}</svg>${d.food}</i></span>`;
+    b.onclick=()=>{ pickDiff=k; renderDiffs(); b.classList.add('chosen'); setTimeout(()=>{ if(diceChosen()) $('okRun').click(); else { $('nrStep1').hidden=true; $('nrStep2').hidden=false; $('nrDice2').querySelectorAll('.nrOpt').forEach(o=>o.classList.remove('on')); } },260); }; el.appendChild(b); }); }
+function openNewRun(){ pickDiff=state.difficulty||'normal'; renderDiffs(); $('nrStep1').hidden=false; $('nrStep2').hidden=true; scrim.classList.add('show'); const c=$('diffs').querySelector('[aria-pressed="true"]'); (c||$('cancelRun')).focus(); }
 $('newRun').onclick=()=>{ openNewRun(); return; scrim.classList.add('show'); $('cancelRun').focus(); };
 $('cancelRun').onclick=()=>scrim.classList.remove('show');
 scrim.addEventListener('click',e=>{ if(e.target===scrim) scrim.classList.remove('show'); });
@@ -2472,7 +2864,12 @@ const d6=()=>1+Math.floor(Math.random()*6);
 // ---- dice mode: 'app' rolls for you, 'real' asks you to enter physical dice ----
 let diceMode='real'; try{ diceMode=localStorage.getItem('dungeon-dice-mode')||'real'; }catch(e){}
 const realDice=()=>diceMode==='real';
-function setDiceMode(m){ diceMode=m; try{ localStorage.setItem('dungeon-dice-mode',m); }catch(e){} render(); toast(m==='real'?'My dice: roll your own dice and tap the results':'In-app: the app rolls the dice for you'); }
+const diceChosen=()=>{ try{ return localStorage.getItem('sidekick-dice-chosen')==='1'; }catch(e){ return true; } };
+const markDiceChosen=()=>{ try{ localStorage.setItem('sidekick-dice-chosen','1'); }catch(e){} };
+function renderNrDice(){ const m=document.getElementById('nrMode'); if(m) m.textContent = diceMode==='real'?'My dice':'In-app'; document.querySelectorAll('#nrDice .nrOpt').forEach(b=>{ const on=b.dataset.mode===diceMode; b.classList.toggle('on',on); b.setAttribute('aria-checked',String(on)); }); }
+document.getElementById('nrDice2').addEventListener('click',e=>{ const b=e.target.closest('.nrOpt'); if(!b) return; setDiceMode(b.dataset.mode,true); markDiceChosen(); b.classList.add('on'); setTimeout(()=>document.getElementById('okRun').click(),220); });
+renderNrDice();
+function setDiceMode(m,quiet){ diceMode=m; try{ localStorage.setItem('dungeon-dice-mode',m); }catch(e){} render(); renderNrDice(); if(quiet) return; toast(m==='real'?'My dice: roll your own dice and tap the results':'In-app: the app rolls the dice for you'); }
 let pickResolve=null, pickVals=[];
 // returns a Promise of n dice values; in app mode resolves at once with random rolls
 function getDice(n,title,note){
@@ -2535,11 +2932,12 @@ function showRoll(chains, attack, label, fresh){
   return {total,allMiss,parts:chains.map(c=>c.includes(1)?'miss':String(chainVal(c)))};
 }
 async function roll(n,label,attack){
+  if(!attack && state.enemy) return; // no free rolls during a fight
   if(attack){
     const vals=await getDice(n, `Attack · ${n} ${n>1?'dice':'die'}`, 'Roll your attack dice and tap what each one shows. A 1 misses; a 6 can earn a bonus die.');
     if(!vals) return;
     const chains=vals.map(v=>[v]);
-    lastAttack={label,chains};
+    lastAttack={label,chains}; state.atk=lastAttack;
     const r=showRoll(chains,true,label,chains.map((_,i)=>i));
     addLog(`Attack ${label}: ${r.parts.join(', ')} → ${r.allMiss?'miss':r.total+' dmg'}`);
     if(state.enemy) $('fightLine').textContent='Bonus or reroll if you like, then deal it.';
@@ -2586,7 +2984,7 @@ $('payXp').onclick=()=>doReroll('xp');
 $('rrCancel').onclick=()=>{ $('rrScrim').classList.remove('show'); rrIndex=-1; };
 $('rrScrim').addEventListener('click',e=>{ if(e.target===$('rrScrim')) $('rrCancel').click(); });
 $('roll1').onclick=()=>roll(1,'1d6',false);
-$('rollRank').onclick=()=>{ const n=rankOf(); roll(n, n+'d6', true); };
+$('rollRank').onclick=()=>{ if(state.enemy && lastAttack){ toast('One roll per attack. Use a reroll or deal the damage.'); return; } const n=rankOf(); roll(n, n+'d6', true); };
 
 // ---- saving: this device always; your claude.ai account when available ----
 const syncEl=$('sync');
@@ -2621,6 +3019,7 @@ const readSnap=s=>!s?null:(typeof s.data==='function'?s.data():(s.data&&typeof s
   }catch(e){ setSync(false,'Saved on this device'); }
 })();
 
+if(state.enemy && state.atk && state.atk.chains){ lastAttack=state.atk; try{ showRoll(lastAttack.chains,true,lastAttack.label,[]); }catch(e){} }
 render();
 </script>
 <script>

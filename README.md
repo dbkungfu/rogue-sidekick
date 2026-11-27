@@ -18,7 +18,7 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 
 ## How to play
 
-1. **Pick a hero:** Stats → New run. You start on the Map.
+1. **Pick a hero:** tap New run (bottom right) and pick a hero. The first time, choose In-app or My dice. You start on the Map.
 2. **Play your room card:** use Room roll or Gain a spell on the Map (one spell and one monster fight per area). Update Gold, Food and HP on Stats.
 3. **Fight monsters:** Map → Fight monster opens the battle screen. Bosses start on their own. Cast spells in battle.
 4. **Roll and hit:** tap your dice faces, then Deal damage.
