@@ -1246,6 +1246,41 @@ html[data-theme="dark"] .rrText b{color:#CDB2FF}
 .msNote{margin:8px 2px 0;font-size:12px;color:var(--sub)}
 .mapSpells.used .msNote{color:var(--teal);font-weight:700}
 .fightBtn.done{opacity:.5}
+
+/* map: next area + pit beside the dungeon map */
+.dgWrap{display:grid;grid-template-columns:1fr 74px;gap:8px;align-items:stretch}
+.dgWrap .descent.inline .lvRow{grid-template-columns:44px 1fr;padding:6px 6px}
+.dgWrap .descent.inline .lvRow .lv{font-size:12px;line-height:1.05;white-space:normal}
+.dgWrap .descent.inline .node{width:30px;height:30px;font-size:13px}
+.dgWrap .descent.inline .nodes{gap:4px}
+.areaRow.side{display:flex;flex-direction:column;gap:8px}
+.areaRow.side .areaBtn{flex:1;height:auto;min-height:0;flex-direction:column;gap:2px;padding:8px 4px;font-size:14px;line-height:1.1;text-align:center}
+.areaRow.side #nextArea{flex:2}
+.areaRow.side .areaBtn small{font-size:11px;display:block}
+.dgWrap .moveLock{grid-column:1/-1;margin:2px 0 0}
+
+/* compact map page: fewer scrolls */
+#tab-map{gap:10px}
+#tab-map .card{padding-top:12px;padding-bottom:12px}
+.dgWrap .descent.inline{gap:6px}
+#tab-map .rrDie,#tab-map .rrDie .die{width:44px;height:44px}
+#tab-map .rrText b{min-height:0}
+#tab-map .rrText b:empty{display:none}
+#tab-map .fightBtn{padding-top:6px;padding-bottom:6px;grid-template-columns:48px 1fr auto}
+#tab-map .fbPic{width:48px;height:48px}
+#tab-map .msBtn{height:50px;font-size:13px}
+#tab-map .msNote{margin-top:6px}
+
+.dgWrap .nodes{flex-wrap:nowrap}
+@media (max-width:380px){
+  .dgWrap{grid-template-columns:1fr 66px;gap:6px}
+  .dgWrap .descent.inline .lvRow{grid-template-columns:38px 1fr;gap:4px}
+  .dgWrap .descent.inline .lvRow .lv{font-size:11px}
+  .dgWrap .descent.inline .node{width:28px;height:28px;font-size:12px}
+  .dgWrap .descent.inline .nodes{gap:3px}
+  .dgWrap .link{width:7px}
+  .areaRow.side .areaBtn{font-size:13px}
+}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -1369,12 +1404,25 @@ body.inBattle .dock{visibility:visible}
   <div class="tab" id="tab-map" hidden>
   <section class="card dungeonCard" aria-labelledby="dgH">
     <div class="cardHead"><h2 id="dgH">Dungeon</h2><span id="dgSub"></span></div>
+    <div class="dgWrap">
     <div class="descent inline" id="dgMap" role="img"></div>
+  <div class="areaRow side">
+  <button class="areaBtn" id="nextArea">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    Next area <small id="areaCost">uses 1 Food</small>
+  </button>
+  <button class="areaBtn pit" id="pitFall">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+    Pit <small>−2 HP</small>
+  </button>
+  </div>
+<p class="moveLock" id="moveLock" role="status"></p>
+    </div>
   </section>
   <section class="card roomRoll" aria-labelledby="rrH2">
     <div class="rrRow">
       <div class="rrDie" id="rrDie" aria-hidden="true"><span class="ghostDie"></span></div>
-      <div class="rrText"><h2 id="rrH2">Room roll</h2><p>For traps, treasure, events and the merchant.</p><b id="rrOut" aria-live="polite"></b></div>
+      <div class="rrText"><h2 id="rrH2">Room roll</h2><p>Traps, treasure, events, merchant.</p><b id="rrOut" aria-live="polite"></b></div>
       <button class="chip primary rrBtn" id="roomRoll">Roll 1d6</button>
     </div>
   </section>
@@ -1387,17 +1435,6 @@ body.inBattle .dock{visibility:visible}
     <div class="msRow" id="mapSpells"></div>
     <p class="msNote" id="msNote"></p>
   </section>
-  <div class="areaRow">
-  <button class="areaBtn" id="nextArea">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-    Next area <small id="areaCost">uses 1 Food</small>
-  </button>
-  <button class="areaBtn pit" id="pitFall">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-    Pit <small>−2 HP</small>
-  </button>
-  </div>
-  <p class="moveLock" id="moveLock" role="status"></p>
   </div>
   <div class="tab" id="tab-stats" hidden>
   <div class="top">
