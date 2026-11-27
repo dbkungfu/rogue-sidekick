@@ -33,7 +33,7 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 - **Spells:** Fire, Ice, Poison and Heal. You can hold up to 2 (duplicates allowed), and cast or drop them.
 - **Ranks:** XP resets after each rank-up (6, 12 and 18 XP). Losing XP at 0 drops a rank, and extra XP at Rank IV heals HP.
 - **Dungeon:** a Map page with all 14 areas over 5 levels and a boss at the end of each level. **Next area** uses 1 Food (or costs 2 HP if you're starving), and a **Pit** drops you to the area directly below on the next level. Like the board game, you can't leave a fight, and you must beat each boss to move on.
-- **Extras:** a built-in how-to guide, a run log, undo, page-turn tabs, a day/night theme toggle (it follows your phone's setting until you choose).
+- **Extras:** a built-in how-to guide, a run log, undo, scroll-style page changes, a day/night theme toggle (it follows your phone's setting until you choose), and cinematic sound effects you can switch off with the speaker button (top right).
 
 ## Run it locally
 

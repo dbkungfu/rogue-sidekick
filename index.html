@@ -1636,6 +1636,67 @@ html[data-theme="dark"] .tabBtn#helpBtn{background:#5B4887}
 .topRow .themeBtn::before{inset:0!important}
 .topRow .status{margin-top:0!important}
 .topRow{margin-top:-6px}
+
+.topRow .soundBtn{width:40px!important}
+.soundBtn .off{display:none}
+.soundBtn.muted .on{display:none}
+.soundBtn.muted .off{display:block;opacity:.6}
+
+/* ===== fit-on-one-screen pass ===== */
+main > .tab,.scrollStage .scrollClone{padding-top:14px!important;padding-bottom:16px!important;margin-top:8px!important;margin-bottom:10px!important;gap:8px!important}
+main > .tab .card,.scrollStage .scrollClone .card{padding-top:9px!important;padding-bottom:9px!important}
+/* map: slimmer dungeon */
+#tab-map .dungeonCard .cardHead{margin-bottom:4px}
+#tab-map .dungeonCard .cardHead h2{font-size:18px}
+#tab-map .dungeonCard .cardHead h2::after{display:none}
+.dgWrap .descent.inline{gap:4px!important}
+.dgWrap .descent.inline .lvRow{padding:3px 6px!important;min-height:0}
+.dgWrap .descent.inline .nodes{padding-top:0!important}
+.dgWrap .descent.inline .node{width:26px!important;height:26px!important;font-size:12px!important}
+.dgWrap .descent.inline .node .tok{width:26px!important;height:26px!important;top:-15px!important;left:auto!important;right:-13px!important;transform:none!important;animation:none}
+.dgWrap .descent.inline .lvRow .lv{font-size:11px!important}
+.dgWrap{grid-template-columns:1fr 68px!important}
+.areaRow.side .areaBtn{font-size:13px!important}
+#tab-map .roomRoll .rrDie,#tab-map .roomRoll .rrDie .die{width:38px!important;height:38px!important}
+#tab-map .rrText h2{font-size:16px}
+#tab-map .rrText p{font-size:11px}
+#tab-map .rrBtn{height:40px!important}
+#tab-map .fightBtn{min-height:0;padding-top:4px!important;padding-bottom:4px!important;grid-template-columns:42px 1fr auto!important}
+#tab-map .fbPic{width:42px!important;height:42px!important}
+#tab-map .fbTxt b{font-size:19px}
+#tab-map .msBtn{height:34px!important}
+#tab-map .mapSpells .cardHead{margin-bottom:4px!important}
+/* stats: no section titles, tighter */
+#tab-stats .top{padding:0!important}
+#tab-stats .crest{width:44px!important;height:44px!important}
+#tab-stats .top h1{font-size:21px!important}
+.xpCard .xpTop{margin:0 0 4px!important}
+.xpWho{display:flex;flex-direction:column;line-height:1.05}
+.xpWho small{font-size:11px;color:var(--sub);font-weight:700;margin-top:2px}
+#tab-stats .ranks{margin-top:5px!important}
+#tab-stats .ranks .rank{height:26px!important}
+#tab-stats .slots{margin:0 0 6px}
+#tab-stats .slot{height:36px!important;min-height:36px!important}
+#tab-stats .learn button{height:32px!important;font-size:13px;gap:3px}
+#tab-stats .learn .plus{display:none}
+#tab-stats .tile:not(.full){padding:6px 10px!important}
+#tab-stats .tile .mini,#tab-stats .tile .step{height:30px!important;width:30px!important;min-width:30px}
+#tab-stats .tile .val span{font-size:24px!important}
+#tab-stats .tile.full{padding:6px 10px!important}
+#hpCard .ring,#hpCard .ring svg{width:80px!important;height:80px!important}
+#hpCard .ring .num b{font-size:28px!important}
+#hpCard .step{height:32px!important}
+#hpCard .step.big{height:26px!important}
+
+.xpCard{--layer:var(--plum)}
+#tab-stats .learn{display:grid;grid-template-columns:repeat(4,1fr);gap:5px!important}
+#tab-stats .learn button{padding:0 2px!important;min-width:0;font-size:12.5px!important;justify-content:center}
+#tab-stats .learn button svg{width:15px;height:15px;flex:none}
+#tab-stats .slot .cast{height:34px}
+#tab-stats .slot{padding:2px 3px!important;display:flex;align-items:center;gap:4px}
+#tab-stats .slot .cast{flex:1;height:32px!important;margin:0!important}
+#tab-stats .slot .drop{height:32px!important;width:32px!important;margin:0!important}
+.scrollStage .scrollClone{margin:0!important}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -1756,6 +1817,7 @@ body.inBattle .dock{visibility:visible}
     <span class="st gd" aria-label="Gold"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg><b id="sGd">0</b></span><small class="stLab">GOLD</small></span>
     <span class="st xp" aria-label="Xp"><span class="stTop"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/></svg><b id="sXp">I</b></span><small class="stLab">XP</small></span>
   </div>
+  <button class="mapBtn themeBtn soundBtn" id="soundBtn" aria-label="Turn sound off" aria-pressed="true" title="Sound on / off"><svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="off" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button class="mapBtn themeBtn" id="themeBtn" aria-label="Switch to dark mode" title="Light / dark"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   </div>
 
@@ -1835,9 +1897,8 @@ body.inBattle .dock{visibility:visible}
     <div class="alert" id="hpAlert" role="status">Your hero has fallen. Start a new run to enter the dungeon again.</div>
   </section>
   <div class="tiles" id="tiles"></div>
-  <section class="card" aria-labelledby="xpH">
-    <div class="cardHead"><h2 id="xpH">Experience</h2><span id="xpNext"></span></div>
-    <div class="xpTop"><b id="xpVal">0</b><span id="xpRankTxt" hidden></span>
+  <section class="card xpCard" aria-label="Experience">
+    <div class="xpTop"><div class="xpWho"><b id="xpVal">0</b><small id="xpNext"></small></div><span id="xpRankTxt" hidden></span>
       <div class="xpCtl">
         <button class="chip" data-stat="xp" data-d="-1" aria-label="Lose 1 XP">− 1</button>
         <button class="chip primary" data-stat="xp" data-d="1" aria-label="Gain 1 XP">+ 1 XP</button>
@@ -1845,10 +1906,9 @@ body.inBattle .dock{visibility:visible}
     <div class="xpBar" aria-hidden="true"><div id="xpFill"></div></div>
     <div class="ranks" id="ranks"></div>
   </section>
-  <section class="card" aria-labelledby="spH" id="spellCard">
-    <div class="cardHead"><h2 id="spH">Spells</h2><span id="spCount"></span></div>
+  <section class="card" aria-label="Spells" id="spellCard">
+    <span id="spCount" hidden></span>
     <div class="slots" id="slots"></div>
-    <div class="learnH"><span>Learn a spell</span><span>max 2</span></div>
     <div class="learn" id="learn"></div>
   </section>
   </div>
@@ -2132,7 +2192,7 @@ const MAX_SPELLS=2;
 const svgI=(k,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${SPELLS[k].color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SPELLS[k].icon}</svg>`;
 const learnEl=$('learn'), slotsEl=$('slots');
 Object.keys(SPELLS).forEach(k=>{ const b=document.createElement('button'); b.className='lb'; b.dataset.learn=k;
-  b.setAttribute('aria-label','Learn '+SPELLS[k].name); b.innerHTML=svgI(k,22)+SPELLS[k].name; learnEl.appendChild(b); });
+  b.setAttribute('aria-label','Learn '+SPELLS[k].name); b.innerHTML='<span class="plus">+</span>'+svgI(k,18)+SPELLS[k].name; learnEl.appendChild(b); });
 learnEl.addEventListener('click',e=>{ const b=e.target.closest('[data-learn]'); if(!b) return;
   if(state.spells.length>=MAX_SPELLS) return;
   snapshot(); state.spells.push(b.dataset.learn); addLog('Learned '+SPELLS[b.dataset.learn].name); save(); render(); });
@@ -3020,6 +3080,66 @@ const readSnap=s=>!s?null:(typeof s.data==='function'?s.data():(s.data&&typeof s
 })();
 
 if(state.enemy && state.atk && state.atk.chains){ lastAttack=state.atk; try{ showRoll(lastAttack.chains,true,lastAttack.label,[]); }catch(e){} }
+
+// ===================== SOUND EFFECTS (synthesised, works offline) =====================
+let soundOn=true; try{ soundOn=localStorage.getItem('sidekick-sound')!=='off'; }catch(e){}
+let AC=null, master=null;
+function ac(){ if(!soundOn) return null; try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); master=AC.createGain(); master.gain.value=.55; master.connect(AC.destination); } if(AC.state==='suspended') AC.resume(); return AC; }catch(e){ return null; } }
+function tone(f,d,o={}){ const c=ac(); if(!c) return; const t=c.currentTime+(o.at||0), g=c.createGain(), os=c.createOscillator();
+  os.type=o.type||'sine'; os.frequency.setValueAtTime(f,t); if(o.to) os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  const v=o.vol==null?.3:o.vol; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+(o.att||.01)); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  os.connect(g); g.connect(master); os.start(t); os.stop(t+d+.05); }
+let NB=null;
+function noise(d,o={}){ const c=ac(); if(!c) return; if(!NB){ NB=c.createBuffer(1,c.sampleRate*2,c.sampleRate); const a=NB.getChannelData(0); for(let i=0;i<a.length;i++) a[i]=Math.random()*2-1; }
+  const t=c.currentTime+(o.at||0), src=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+  src.buffer=NB; f.type=o.ft||'bandpass'; f.frequency.setValueAtTime(o.f||1200,t); if(o.fto) f.frequency.exponentialRampToValueAtTime(o.fto,t+d); f.Q.value=o.q||1;
+  const v=o.vol==null?.3:o.vol; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+(o.att||.01)); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  src.connect(f); f.connect(g); g.connect(master); src.start(t,Math.random()); src.stop(t+d+.05); }
+const SFX={
+  tap:()=>tone(660,.06,{type:'triangle',vol:.08}),
+  page:()=>{ noise(.32,{f:2400,fto:900,q:.6,vol:.18,att:.05}); noise(.28,{f:1800,fto:3200,q:.7,vol:.12,at:.42,att:.06}); tone(140,.12,{type:'sine',vol:.08,at:.38}); },
+  dice:()=>{ for(let i=0;i<6;i++) noise(.05,{f:2600+Math.random()*1800,q:4,vol:.22,at:i*.055+Math.random()*.02}); tone(220,.08,{type:'triangle',vol:.06,at:.34}); },
+  encounter:()=>{ tone(70,.9,{type:'sine',vol:.45,to:45}); noise(.6,{f:300,ft:'lowpass',vol:.25}); tone(196,.5,{type:'sawtooth',vol:.07,at:.25}); tone(233,.6,{type:'sawtooth',vol:.07,at:.45}); },
+  boss:()=>{ [0,.35,.7].forEach((a,i)=>{ tone(55,.6,{type:'sine',vol:.5,to:38,at:a}); noise(.4,{f:200,ft:'lowpass',vol:.3,at:a}); }); tone(110,1.4,{type:'sawtooth',vol:.08,at:.9,to:98}); tone(131,1.4,{type:'sawtooth',vol:.06,at:.9,to:117}); },
+  slash:()=>{ noise(.28,{f:900,fto:6000,q:.8,vol:.35,att:.02}); tone(1760,.35,{type:'triangle',vol:.12,at:.12,to:1200}); tone(90,.18,{type:'sine',vol:.35,at:.14}); },
+  miss:()=>{ noise(.35,{f:1200,fto:400,q:.6,vol:.22,att:.03}); tone(300,.3,{type:'triangle',vol:.08,to:180,at:.1}); },
+  hit:()=>{ tone(80,.35,{type:'sine',vol:.55,to:40}); noise(.25,{f:500,ft:'lowpass',vol:.35}); noise(.2,{f:2400,q:1.5,vol:.12,at:.04}); },
+  block:()=>{ tone(1320,.45,{type:'triangle',vol:.18}); tone(1980,.35,{type:'sine',vol:.08,at:.02}); noise(.12,{f:3500,q:2,vol:.15}); },
+  recap:()=>{ tone(98,.25,{type:'sine',vol:.3}); tone(98,.25,{type:'sine',vol:.25,at:.3}); },
+  win:()=>{ [523,659,784,1047].forEach((f,i)=>tone(f,.35,{type:'triangle',vol:.2,at:i*.12})); tone(1047,.9,{type:'triangle',vol:.16,at:.5}); tone(784,.9,{type:'sine',vol:.1,at:.5}); noise(.15,{f:200,ft:'lowpass',vol:.35,at:.42}); },
+  rank:()=>{ [392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.16,at:i*.09})); for(let i=0;i<8;i++) tone(2000+Math.random()*1500,.15,{type:'sine',vol:.05,at:.6+i*.07}); },
+  fire:()=>{ noise(.9,{f:500,fto:2200,q:.5,vol:.35,att:.1}); tone(110,.8,{type:'sawtooth',vol:.06,to:220}); },
+  ice:()=>{ [1568,2093,2637,3136].forEach((f,i)=>tone(f,.5,{type:'sine',vol:.09,at:i*.07})); noise(.5,{f:6000,q:3,vol:.08}); },
+  poison:()=>{ for(let i=0;i<7;i++){ const f=300+Math.random()*500; tone(f,.12,{type:'sine',vol:.14,to:f*1.8,at:i*.09}); } },
+  heal:()=>{ [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.45,{type:'sine',vol:.12,at:i*.08})); },
+  coin:()=>{ tone(1319,.08,{type:'square',vol:.06}); tone(1976,.25,{type:'square',vol:.06,at:.07}); },
+  gain:()=>{ tone(784,.15,{type:'triangle',vol:.12}); tone(1175,.3,{type:'triangle',vol:.12,at:.08}); },
+  travel:()=>{ [0,.35,.7,1.05,1.4,1.75].forEach((a,i)=>{ tone(110+(i%2)*15,.09,{type:'sine',vol:.25,at:a}); noise(.07,{f:600,ft:'lowpass',vol:.15,at:a}); }); noise(1.2,{f:400,fto:1200,q:.4,vol:.06,at:.2,att:.4}); },
+  pit:()=>{ tone(600,1.1,{type:'triangle',vol:.16,to:80}); noise(1.0,{f:1500,fto:200,q:.6,vol:.15}); tone(60,.4,{type:'sine',vol:.5,at:1.05}); noise(.3,{f:300,ft:'lowpass',vol:.4,at:1.05}); },
+  over:()=>{ [392,370,349,330].forEach((f,i)=>tone(f,.6,{type:'sawtooth',vol:.07,at:i*.35})); tone(65,2,{type:'sine',vol:.35,at:1.3,to:45}); },
+  stamp:()=>{ tone(70,.2,{type:'sine',vol:.5}); noise(.12,{f:400,ft:'lowpass',vol:.4}); },
+  toggle:()=>{ tone(880,.08,{type:'triangle',vol:.12}); tone(1320,.12,{type:'triangle',vol:.12,at:.07}); }
+};
+function sfx(n){ if(!soundOn) return; try{ SFX[n] && SFX[n](); }catch(e){} }
+function renderSound(){ const b=$('soundBtn'); if(!b) return; b.classList.toggle('muted',!soundOn); b.setAttribute('aria-pressed',String(soundOn)); b.setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on'); }
+$('soundBtn').addEventListener('click',()=>{ soundOn=!soundOn; try{ localStorage.setItem('sidekick-sound',soundOn?'on':'off'); }catch(e){} renderSound(); if(soundOn) sfx('toggle'); toast(soundOn?'Sound on':'Sound off'); });
+renderSound();
+// unlock audio on first touch (mobile browsers need a gesture)
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ ac(); },{once:true,capture:true}));
+// hook the scenes
+(()=>{ const _oc=openCine; openCine=function(cls,...r){ const m={monster:'encounter',boss:'boss',strike:'hit',freeze:'ice',block:'block',recap:'recap',win:'win'}; sfx(m[cls]); return _oc.call(this,cls,...r); };
+  const _sl=slashNow; slashNow=function(dmg,...r){ sfx(dmg?'slash':'miss'); return _sl.call(this,dmg,...r); };
+  const _ru=rankUpFx; rankUpFx=function(rank){ if(Math.max(slashUntil,cineUntil)-Date.now()<=0) sfx('rank'); return _ru.call(this,rank); };
+  const _cp=castPopup; castPopup=function(k,...r){ sfx(k); return _cp.call(this,k,...r); };
+  const _rt=runTravel; runTravel=function(from,to,note,bad,kind){ sfx(kind==='pit'?'pit':'travel'); return _rt.apply(this,arguments); };
+  const _sr=showRoll; showRoll=function(chains,attack,label,fresh){ if(fresh && fresh.length) sfx('dice'); return _sr.apply(this,arguments); };
+  const _ft=flipTo; flipTo=function(){ sfx('page'); return _ft.apply(this,arguments); };
+  $('roomRoll').addEventListener('click',()=>sfx('dice'));
+  $('mapSpells').addEventListener('click',e=>{ const b=e.target.closest('[data-mspell]'); if(b && !b.disabled) sfx('gain'); });
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-stat]'); if(!b) return; if(b.dataset.stat==='gold' && Number(b.dataset.d)>0) sfx('coin'); else sfx('tap'); });
+  new MutationObserver(()=>{ if($('over').classList.contains('show')) sfx('over'); }).observe($('over'),{attributes:true,attributeFilter:['class']});
+})();
+
 render();
 </script>
 <script>
