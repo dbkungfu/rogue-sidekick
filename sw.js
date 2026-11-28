@@ -1,6 +1,6 @@
 // Service worker: caches the app so it opens without internet.
 // Bump VERSION whenever you deploy a new index.html so phones pick up the update.
-const VERSION = 'sidekick-v37';
+const VERSION = 'sidekick-v53';
 const CORE = [
   './',
   './index.html',

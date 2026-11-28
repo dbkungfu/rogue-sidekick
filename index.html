@@ -1800,6 +1800,158 @@ html[data-theme="dark"] .slainCount{background:#2B2140;color:#FF7A6B;border-colo
 .bossBtn[hidden],.slainCount[hidden]{display:none!important}
 .foeName{line-height:1.1;font-size:15px!important}
 .foeName small{white-space:nowrap}
+
+/* strike-back maths: attack − armor = damage */
+.dmgCalc{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 6px;animation:cUp .35s ease-out .35s both}
+.dcBox{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;height:58px;padding:0 8px;border-radius:14px 11px 13px 12px;background:#FFF7E8;color:#2B2140;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.dcBox small{font-size:9.5px;font-weight:800;letter-spacing:.12em;opacity:.7}
+.dcBox b{display:flex;align-items:center;gap:3px;font-family:'Baloo 2',Nunito,sans-serif;font-size:26px;line-height:1}
+.dcBox.atk{background:#3A2A44;color:#FFB4A8;transform:rotate(-3deg)}
+.dcBox.arm{background:#DCEAFF;color:#2F5E9E}
+.dcBox.arm svg{color:#5B9BF8}
+.dcBox.res{background:#E4572E;color:#fff;transform:rotate(3deg);animation:hcPop .45s cubic-bezier(.3,1.6,.5,1) .75s both}
+.dcBox.res.zero{background:#5B9BF8}
+.dcOp{font-family:'Baloo 2',Nunito,sans-serif;font-size:26px;font-weight:800;color:#FFF7E8}
+.fiCalc{font-weight:700;font-size:.82em;opacity:.85;margin-right:1px}
+.cine .hitNum.block,.cine .hitNum.freeze{font-size:clamp(40px,15vw,72px)!important;letter-spacing:.02em}
+
+/* version tag on the How to ribbon */
+.tabBtn#helpBtn{overflow:visible}
+.verTag{position:absolute;top:-9px;right:-6px;z-index:3;padding:1px 5px;border-radius:7px 5px 6px 5px;background:#FFF7E8;color:#5B4887;font-style:normal;font-weight:800;font-size:9px;letter-spacing:.02em;line-height:1.4;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.18);transform:rotate(4deg);pointer-events:none}
+html[data-theme="dark"] .verTag{background:#2B2140;color:#C9A8F2}
+/* how-to enemy tables */
+.helpTblH{margin:14px 2px 6px;font-family:'Baloo 2',Nunito,sans-serif;font-size:17px;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+.helpTblH small{font-family:Nunito,sans-serif;font-size:11.5px;font-weight:700;color:var(--sub)}
+.helpTbl table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:13px}
+.helpTbl th{text-align:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);padding:0 4px}
+.helpTbl th:first-child{text-align:left}
+.helpTbl td{text-align:center;padding:4px;background:rgba(43,33,64,.05);font-weight:800;font-family:'Baloo 2',Nunito,sans-serif;font-size:15px;line-height:1.1}
+.helpTbl td:last-child{border-radius:0 10px 10px 0;font-size:12px}
+.helpTbl td.ht{display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px 0 0 10px;font-family:Nunito,sans-serif}
+.helpTbl td.ht b{display:block;font-size:13px;line-height:1.15}
+.helpTbl td.ht small{display:block;font-size:10.5px;font-weight:600;color:var(--sub)}
+.htPic{flex:none;width:34px;height:34px;border-radius:9px;overflow:hidden}
+.htPic svg{width:100%;height:100%;display:block}
+html[data-theme="dark"] .helpTbl td{background:rgba(255,255,255,.06)}
+.helpNote.small{font-size:12px!important;margin-top:6px!important}
+.tabs .in{position:relative}
+.tabs .in .verTag{top:-8px;right:2px;left:auto}
+.helpNote a{color:var(--plum);font-weight:800}
+html[data-theme="dark"] .helpNote a{color:#C9A8F2}
+
+/* map: level name on the left, areas on the right, same line */
+.dgWrap .descent.inline .lvRow{grid-template-columns:minmax(0,1fr) auto!important;align-items:center;column-gap:6px;padding:4px 6px 4px 8px!important}
+.dgWrap .descent.inline .lvRow .lv{white-space:normal!important;display:flex;align-items:baseline;gap:4px;line-height:1.1}
+.dgWrap .descent.inline .lvRow .lv span{font-size:10.5px}
+.dgWrap .descent.inline .nodes{justify-content:flex-end}
+.dgWrap .descent.inline .lvRow .lv{justify-content:flex-start!important;text-align:left!important}
+.dgWrap .descent.inline .lvRow .lv span{text-align:left;font-size:10px!important;line-height:1.15}
+
+/* map: name column then areas from the left */
+.dgWrap .descent.inline .lvRow{grid-template-columns:var(--lvw,84px) minmax(0,1fr)!important}
+.dgWrap .descent.inline .nodes{justify-content:flex-start!important}
+@media (max-width:380px){ .dgWrap .descent.inline .lvRow{--lvw:74px} }
+.dgWrap .descent.inline .node .tok{top:-10px!important;left:-11px!important;right:auto!important;bottom:auto!important;transform:none!important}
+
+/* taller dungeon map when the screen has room */
+@media (min-height:781px){
+  .dgWrap .descent.inline{gap:7px!important}
+  .dgWrap .descent.inline .lvRow{padding:9px 8px 9px 10px!important}
+  .dgWrap .descent.inline .node{width:32px!important;height:32px!important;font-size:14px!important}
+  .dgWrap .descent.inline .lvRow .lv span{font-size:11px!important}
+  .dgWrap .descent.inline .lvRow .lv b{font-size:12.5px}
+  .dgWrap .descent.inline .node .tok{width:24px!important;height:24px!important;top:-12px!important;left:-12px!important}
+}
+
+@media (min-height:781px){
+  .dgWrap .descent.inline .node{flex:none!important}
+  .dgWrap .descent.inline .link{flex:0 1 14px!important;min-width:4px}
+  .dgWrap .descent.inline .lvRow{--lvw:80px}
+}
+
+@media (min-height:781px){
+  .dgWrap .descent.inline .node{width:30px!important;height:30px!important}
+  .dgWrap .descent.inline .lvRow{--lvw:74px}
+  .dgWrap .descent.inline .link{flex:0 1 12px!important;min-width:3px}
+}
+@media (min-height:781px){ .dgWrap .descent.inline .lvRow{--lvw:68px;padding-left:8px!important;padding-right:10px!important;column-gap:4px} }
+@media (min-height:781px){ .dgWrap .descent.inline .lvRow{--lvw:72px} .dgWrap .descent.inline .lvRow .lv span{font-size:10.5px!important} .dgWrap .descent.inline .node{width:28px!important;height:28px!important;font-size:13px!important} }
+
+/* My dice picker: centred popup, bonus rows */
+#pickScrim{align-items:center!important;padding:14px}
+#pickScrim .sheet{border-radius:22px 18px 20px 19px!important;max-height:calc(100vh - 28px);overflow:auto;padding-bottom:18px!important;animation:rpPop .3s cubic-bezier(.25,1.5,.5,1)}
+.pickRow.bonus{margin-left:14px;padding:6px 8px;border-left:3px solid #F3C772;border-radius:0 12px 12px 0;background:rgba(243,199,114,.14)}
+.pickRow.bonus .pl{font-weight:800;color:#B07A1E}
+.pickRow.bonus .pl small{font-weight:600;color:var(--sub);margin-left:4px}
+html[data-theme="dark"] .pickRow.bonus .pl{color:#F3C772}
+
+/* boss item popup */
+#itemScrim{align-items:center!important;padding:14px;z-index:33}
+#itemScrim .sheet{border-radius:22px 18px 20px 19px!important;max-width:400px;padding-bottom:18px!important;text-align:center;animation:rpPop .3s cubic-bezier(.25,1.5,.5,1)}
+.itKick{font-size:11px;font-weight:800;letter-spacing:.16em;color:#B07A1E}
+.itemSheet h3{margin:2px 0 10px!important}
+.itTbl{display:grid;gap:5px;text-align:left}
+.itLine{display:grid;grid-template-columns:28px 26px 1fr auto;align-items:center;gap:8px;padding:5px 10px;border-radius:12px;background:rgba(43,33,64,.05);font-size:13.5px}
+.itLine small{color:var(--sub);font-weight:700;font-size:12px}
+.itLine .die.itD{width:26px;height:26px;padding:4px;gap:1px;border-radius:7px;background:#FFFDF6;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.itLine .die.itD i{width:4px;height:4px;background:#2B2140}
+.itIc{display:flex;align-items:center;justify-content:center}
+.itLine.hit{background:#F3C772;box-shadow:0 3px 0 #C98B3A;transform:scale(1.03);color:#2A1A08}
+.itLine.hit small{color:#5A3A00}
+html[data-theme="dark"] .itLine{background:rgba(255,255,255,.06)}
+.itP{margin:12px 2px 10px!important;font-weight:700}
+.itBtns{display:grid;gap:8px}
+
+.foeReward{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px}
+.foeReward small{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-right:2px}
+.rwc{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:9px 7px 8px 7px;background:#FFF7E8;color:#2B2140;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.rwc.it{background:#FBE7B0}.rwc.win{background:#F3C772}
+html[data-theme="dark"] .rwc{background:#3A3157;color:#FFF7E8}
+html[data-theme="dark"] .rwc.it,html[data-theme="dark"] .rwc.win{background:#6B5320}
+.foeReward{gap:4px}
+.rwc{font-size:12px;padding:2px 6px}
+.foeReward small{font-size:9px;margin-right:0}
+
+/* completed dungeon level stamp */
+.dgWrap .descent.inline .lvRow{position:relative}
+.lvRow.cleared > .lv,.lvRow.cleared > .nodes{opacity:.55}
+.lvDone{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%) rotate(-7deg);padding:0 12px;border:3px solid #2E8C5A;border-radius:9px 7px 8px 7px;
+  background:rgba(255,250,238,.93);color:#2E8C5A;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:17px;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;
+  box-shadow:0 3px 0 rgba(0,0,0,.18);pointer-events:none;white-space:nowrap}
+html[data-theme="dark"] .lvDone{background:rgba(43,33,64,.93);color:#7FE0A6;border-color:#7FE0A6}
+@media (max-height:780px){ .lvDone{font-size:14px;border-width:2px;padding:0 9px} }
+.lvDone{left:64%!important;font-size:14px!important;padding:0 9px!important;border-width:2.5px!important;background:rgba(255,250,238,.86)!important}
+html[data-theme="dark"] .lvDone{background:rgba(43,33,64,.86)!important}
+.lvRow.cleared > .lv{opacity:.85!important}
+
+/* completed level: a long war banner across the row */
+.lvDone{left:var(--lvw,84px)!important;right:4px!important;top:50%!important;width:auto!important;transform:translateY(-50%) rotate(-2.5deg)!important;
+  height:20px;padding:0 18px!important;border:0!important;border-radius:0!important;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#3FA36C,#2E8C5A 55%,#23724A)!important;color:#FFF7E8!important;
+  font-size:11px!important;letter-spacing:.32em!important;line-height:1!important;text-shadow:0 1px 0 rgba(0,0,0,.35);
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%);
+  box-shadow:none!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.lvDone::before,.lvDone::after{content:"";position:absolute;top:3px;bottom:3px;width:1.5px;background:rgba(255,247,232,.55)}
+.lvDone::before{left:14px}.lvDone::after{right:14px}
+html[data-theme="dark"] .lvDone{background:linear-gradient(180deg,#3E9468,#2B7651 55%,#1F5C3E)!important;color:#E9FFF1!important}
+
+/* shorter red war banner with shadow */
+.lvDone{left:calc(var(--lvw,84px) + 8px)!important;right:auto!important;width:auto!important;padding:0 20px!important;
+  background:linear-gradient(180deg,#E0483E,#C0392B 55%,#962A20)!important;color:#FFF3E6!important;
+  filter:drop-shadow(0 3px 0 rgba(60,10,5,.45)) drop-shadow(0 6px 6px rgba(0,0,0,.35))!important}
+html[data-theme="dark"] .lvDone{background:linear-gradient(180deg,#D9443A,#B23328 55%,#8A251C)!important;color:#FFF3E6!important}
+.lvDone{letter-spacing:.16em!important;padding:0 16px!important;font-size:10.5px!important;max-width:calc(100% - var(--lvw,84px) - 14px)}
+.lvDone::before{left:10px!important}.lvDone::after{right:10px!important}
+
+.itChance{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px;border-radius:12px;background:rgba(43,33,64,.05)}
+.itChance .ic{opacity:.45;transition:.2s}
+.itChance .ic.good{opacity:.9}
+.itChance .ic.hit{opacity:1;transform:scale(1.25)}
+.itChance .ic.hit .die{box-shadow:0 0 0 3px #F3C772,0 2px 0 rgba(0,0,0,.2)!important}
+.itChance .die.itD{width:30px;height:30px;padding:5px;gap:1px;border-radius:8px;background:#FFFDF6;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.itChance .die.itD i{width:5px;height:5px;background:#2B2140}
+.itChance small{flex-basis:100%;text-align:center;font-weight:800;color:var(--sub);font-size:12px}
+html[data-theme="dark"] .itChance{background:rgba(255,255,255,.06)}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -2039,7 +2191,7 @@ body.inBattle .dock{visibility:visible}
   <button class="tabBtn" data-tab="stats" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Stats</span></button>
   <button class="tabBtn" data-tab="log" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Log</span></button>
   <button class="tabBtn" id="newRun" aria-label="Start a new run"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>New run</span></button>
-  <button class="tabBtn" id="helpBtn" aria-label="How to use Rogue Sidekick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>How to</span></button>
+  <button class="tabBtn" id="helpBtn" aria-label="How to use Rogue Sidekick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>How to</span></button><em class="verTag" id="verTag"></em>
 </div></nav>
 
 <div class="scrim" id="scrim">
@@ -2078,7 +2230,15 @@ body.inBattle .dock{visibility:visible}
       <li><span class="hn">5</span><div><b>Move on</b><p><em>Map → Next area</em> (uses 1 Food).</p></div></li>
       <li><span class="hn">6</span><div><b>Oops?</b><p>Tap <em>Undo</em>.</p></div></li>
     </ol>
-    <p class="helpNote">Unofficial fan-made companion · not affiliated with Mini Rogue's publishers.</p>
+    <h4 class="helpTblH">Monsters <small>HP = area + 1d6</small></h4>
+    <div class="helpTbl" id="helpMon"></div>
+    <h4 class="helpTblH">Bosses <small>last area of each level</small></h4>
+    <div class="helpTbl" id="helpBoss"></div>
+    <h4 class="helpTblH">Boss treasure <small>after the XP and Gold</small></h4>
+    <p class="helpNote small" style="margin-top:0!important">Roll a die. On a <b>5 or 6</b> you find an item, so roll again:</p>
+    <div class="itTbl helpItems" id="helpItems"></div>
+    <p class="helpNote small">Damage you take = enemy attack − your Armor.</p>
+    <p class="helpNote">Unofficial fan-made companion by <a href="https://boardgamegeek.com/user/dbkungfu" target="_blank" rel="noopener">dbkungfu</a> on BoardGameGeek · not affiliated with Mini Rogue's publishers.</p>
     <div class="licBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div><b>License</b><p>Free for personal, non-commercial use. Selling this app or charging for it is not allowed. <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a></p></div></div>
     <p class="appVer" id="appVer"></p>
     <button class="dockBtn" id="helpOk" style="width:100%">Got it</button>
@@ -2165,6 +2325,12 @@ body.inBattle .dock{visibility:visible}
 </div>
 </div>
 <div class="rollPop" id="rollPop" aria-live="polite"><div class="rpBox"><div class="rpTitle" id="rpTitle"></div><div class="rpDice" id="rpDice"></div><div class="rpRes" id="rpRes"></div></div></div>
+<div class="scrim" id="itemScrim"><div class="sheet itemSheet" role="dialog" aria-modal="true" aria-labelledby="itemH">
+  <div class="itKick">BOSS TREASURE</div><h3 id="itemH">You found an item!</h3>
+  <div class="itTbl" id="itTbl"></div>
+  <p class="itP" id="itP"></p>
+  <div class="itBtns" id="itBtns"></div>
+</div></div>
 <div class="slash" id="slash" aria-hidden="true"></div>
 <div class="cine" id="cine" role="alertdialog" aria-live="assertive"></div>
 <div class="travel" id="travel" role="status" aria-live="polite"></div>
@@ -2199,7 +2365,7 @@ body.inBattle .dock{visibility:visible}
 
 <script>
 const ICO={hp: `<path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/><path d="M7.6 8.6a2.4 2.4 0 0 1 2.2-1.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`, armor: `<path fill-rule="evenodd" d="M12 2.4l8.2 3.3v5.7c0 5.1-3.5 9-8.2 10.9-4.7-1.9-8.2-5.8-8.2-10.9V5.7zM12 5.3v14.3c3.3-1.7 5.4-4.6 5.4-8.2V7.5z"/>`, food: `<ellipse cx="15.2" cy="8.8" rx="6.2" ry="5.2" transform="rotate(-45 15.2 8.8)"/><path d="M11 13l-4.8 4.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="4.4" cy="17" r="2"/><circle cx="7" cy="19.6" r="2"/>`, gold: `<path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>`, xp: `<path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`};
-const APP_VERSION='1.37.0'; // bump on every code change (keep sw.js VERSION in step)
+const APP_VERSION='1.53.0'; // bump on every code change (keep sw.js VERSION in step)
 const TILES = [
   {key:'food', name:'Food', min:0, max:8, start:6, color:'#5BBF6A', icon:ICO.food},
   {key:'armor', name:'Armor', min:0, max:5, start:3, color:'#5B9BF8', icon:ICO.armor},
@@ -2550,7 +2716,7 @@ function buildDescent(A, compact){
   let h='', first=1; const L=levelOfArea(A);
   LEVEL_LAST.forEach((last,i)=>{
     if(i && !compact) h+=`<div class="stairs" aria-hidden="true">DESCEND</div>`;
-    h+=`<div class="lvRow${i+1===L?' here':''}" data-d="${i+1}"><div class="lv">${compact?`<b>${i+1}</b><span>${LEVEL_NAMES[i]}</span>`:`Level ${i+1}`}</div><div class="nodes">`;
+    h+=`<div class="lvRow${i+1===L?' here':''}${compact&&bossBeaten(i+1)?' cleared':''}" data-d="${i+1}">${compact&&bossBeaten(i+1)?'<span class="lvDone" aria-label="Level completed">Completed</span>':''}<div class="lv">${compact?`<b>${i+1}</b><span>${LEVEL_NAMES[i]}</span>`:`Level ${i+1}`}</div><div class="nodes">`;
     for(let a=first;a<=last;a++){
       const cls=['node']; if(a<A) cls.push('done'); if(a===A) cls.push('cur'); if(a===last) cls.push('boss');
       if(a===last && bossBeaten(i+1)) cls.push('beaten');
@@ -2572,13 +2738,13 @@ function renderMapTab(){
   const fm=fightBtnMode(), fb=$('mapFight2');
   fb.disabled = fm==='none'||fm==='done'; fb.className='fightBtn '+fm;
   const L0=lvl(), f0=areaFlags();
-  $('fbPic').innerHTML = (fm==='back'&&state.enemy&&state.enemy.type==='boss') ? BOSS_SVG : MONSTER_SVG;
+  { const pic = fm==='back'&&state.enemy ? enemySvg(state.enemy) : monSvg(L0); if($('fbPic').dataset.k!==pic.length+':'+L0+fm){ $('fbPic').innerHTML=pic; $('fbPic').dataset.k=pic.length+':'+L0+fm; } }
   $('fbLabel').textContent = fm==='done' ? 'Monsters done' : fm==='back' ? 'Back to the fight' : 'Fight monster';
   $('fbSub').textContent = fm==='done' ? `${MAX_FIGHTS} fights in this area` : fm==='back' ? `${state.enemy.name} · ${state.enemy.hp}/${state.enemy.max} HP` : fm==='none' ? '' : `${MON_NAMES[L0-1]} · hits ${MON_DMG[L0-1]}`;
   $('slainCount').textContent = f0.kills ? 'Slain ×'+f0.kills : ''; $('slainCount').hidden = !f0.kills || fm==='back';
   { const bb=$('mapBoss'), show = isBossArea() && !bossBeaten(L0) && state.hp>0 && !state.won && !state.enemy;
     bb.hidden=!show; fb.classList.toggle('withBoss',show);
-    if(show){ $('bossName').textContent=BOSS_NAMES[L0-1]; $('bossSub').textContent=`HP ${BOSS_HP[L0-1]} · hits ${BOSS_DMG[L0-1]}`; } }
+    if(show){ if($('bossPic').dataset.l!=L0){ $('bossPic').innerHTML=bossSvg(L0); $('bossPic').dataset.l=L0; } $('bossName').textContent=BOSS_NAMES[L0-1]; $('bossSub').textContent=`HP ${BOSS_HP[L0-1]} · hits ${BOSS_DMG[L0-1]}`; } }
   { const f=areaFlags(), full=state.spells.length>=MAX_SPELLS, ms=$('mapSpells');
     const lock = full || state.hp===0 || !!state.won;
     ms.innerHTML=Object.keys(SPELLS).map(k=>`<button class="msBtn" data-mspell="${k}" style="--sc:${SPELLS[k].color}" ${lock?'disabled':''} aria-label="Gain ${SPELLS[k].name}">${svgI(k,20).replace(/stroke="#[0-9A-Fa-f]+"/,'stroke="#fff"')}<span>${SPELLS[k].name}</span></button>`).join('');
@@ -2677,10 +2843,10 @@ async function startFight(type){
   clearDice();
   const L=lvl();
   if(type==='monster'){ areaFlags().fights++; const hp=(state.area||1)+r;
-    state.enemy={type,name:MON_NAMES[L-1],hp,max:hp,base:(state.area||1),roll:r,dmg:MON_DMG[L-1],xp:MON_XP[L-1],gold:0,frozen:false,poisoned:false};
+    state.enemy={type,lvl:L,name:MON_NAMES[L-1],hp,max:hp,base:(state.area||1),roll:r,dmg:MON_DMG[L-1],xp:MON_XP[L-1],gold:0,frozen:false,poisoned:false};
     addLog(`${MON_NAMES[L-1]} appears · HP ${hp} (area ${state.area} + rolled ${r}) · hits for ${MON_DMG[L-1]}`);
   } else {
-    state.enemy={type,name:BOSS_NAMES[L-1],hp:BOSS_HP[L-1],max:BOSS_HP[L-1],dmg:BOSS_DMG[L-1],xp:BOSS_XP[L-1],gold:BOSS_GOLD[L-1],frozen:false,poisoned:false};
+    state.enemy={type,lvl:L,name:BOSS_NAMES[L-1],hp:BOSS_HP[L-1],max:BOSS_HP[L-1],dmg:BOSS_DMG[L-1],xp:BOSS_XP[L-1],gold:BOSS_GOLD[L-1],frozen:false,poisoned:false};
     addLog(`Boss ${BOSS_NAMES[L-1]} appears · HP ${BOSS_HP[L-1]} · hits for ${BOSS_DMG[L-1]}`);
   }
   $('fightLine').textContent='Roll Attack, then deal the damage.';
@@ -2699,7 +2865,7 @@ function checkVictory(){
   gainXp(e.xp);
   addLog(`${e.name} defeated · +${e.xp} XP${e.gold?` · +${e.gold} Gold`:''}`);
   victoryFx(false,e);
-  if(e.type==='boss') setTimeout(()=>{ if(state.hp>0 && !state.enemy){ if(curTab!=='map') showTab('map',true); nextArea(); } },0);
+  if(e.type==='boss') bossItem().then(()=>{ if(state.hp>0 && !state.enemy){ if(curTab!=='map') showTab('map',true); nextArea(); } });
   $('fightLine').textContent='';
   return true;
 }
@@ -2709,7 +2875,7 @@ function enemyTurn(){
   const dmg=Math.max(0,e.dmg-state.armor); const before=state.hp; state.hp=Math.max(0,state.hp-dmg);
   addLog(`${e.name} strikes for ${e.dmg} − Armor ${state.armor} = ${dmg} · HP ${before} → ${state.hp}`);
   $('fightLine').textContent = dmg ? `${e.name} hits you for ${dmg} (${e.dmg} − ${state.armor} armor).` : `Your armor blocks the whole hit.`;
-  strikeFx(dmg?'hit':'block',dmg,e.name);
+  strikeFx(dmg?'hit':'block',dmg,e.name,{atk:e.dmg,armor:state.armor});
   if(state.hp===0) addLog('Hero has fallen — run lost');
 }
 let slashUntil=0;
@@ -2740,6 +2906,11 @@ var BOSS_SVG=`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><defs>
 <path d="M24 48l16 6M72 48l-16 6" stroke="#2B2140" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M30 74c10 8 26 8 36 0v4c-10 8-26 8-36 0z" fill="#2B2140"/><path d="M34 75l3 6 3-5M56 76l3 5 3-6" fill="#fff"/>
 <path d="M14 78c6 2 10 6 12 12M82 78c-6 2-10 6-12 12" stroke="#8E2A24" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const MON_SVGS=["<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#D5EFEA\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#5FB3AA\"/><path d=\"M24 62c0-16 10-26 24-26s24 10 24 26c0 14-10 24-24 24S24 76 24 62z\" fill=\"#C9D9C2\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M20 46c2-18 14-28 28-28s26 10 28 28z\" fill=\"#A9734A\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M20 46h56v6H20z\" fill=\"#8A5A36\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M45 46h6v18h-6z\" fill=\"#8A5A36\" stroke=\"#2B2140\" stroke-width=\"1.8\"/><circle cx=\"34\" cy=\"30\" r=\"2\" fill=\"#6B4024\"/><circle cx=\"60\" cy=\"27\" r=\"1.6\" fill=\"#6B4024\"/><path d=\"M30 24l4 6\" stroke=\"#6B4024\" stroke-width=\"1.4\"/><ellipse cx=\"37\" cy=\"61\" rx=\"5\" ry=\"4.5\" fill=\"#2B2140\"/><ellipse cx=\"59\" cy=\"61\" rx=\"5\" ry=\"4.5\" fill=\"#2B2140\"/><circle cx=\"37\" cy=\"61\" r=\"1.8\" fill=\"#8FF0C8\"/><circle cx=\"59\" cy=\"61\" r=\"1.8\" fill=\"#8FF0C8\"/><path d=\"M38 75h20\" stroke=\"#2B2140\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42 72v6M48 72v6M54 72v6\" stroke=\"#2B2140\" stroke-width=\"1.4\"/><circle cx=\"78\" cy=\"76\" r=\"14\" fill=\"#B8603C\" stroke=\"#2B2140\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"76\" r=\"5\" fill=\"#E0B25A\" stroke=\"#2B2140\" stroke-width=\"1.6\"/><path d=\"M72 64l4 8-3 6\" stroke=\"#2B2140\" stroke-width=\"1.6\" fill=\"none\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#DCE8F7\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#5C8FD0\"/><path d=\"M20 50c0-18 12-30 28-30s28 12 28 30c0 10-6 16-12 18v8H32v-8c-6-2-12-8-12-18z\" fill=\"#F7F1E3\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M28 30c4 2 6 8 5 12M60 26c2 4 6 6 10 6\" stroke=\"#9BCB5A\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"33\" cy=\"45\" r=\"2.6\" fill=\"#9BCB5A\"/><circle cx=\"70\" cy=\"36\" r=\"2.2\" fill=\"#9BCB5A\"/><path d=\"M30 52c0-6 4-9 8-9s8 3 8 9-4 8-8 8-8-2-8-8zM50 52c0-6 4-9 8-9s8 3 8 9-4 8-8 8-8-2-8-8z\" fill=\"#2B2140\"/><circle cx=\"39\" cy=\"53\" r=\"2.2\" fill=\"#B6F27A\"/><circle cx=\"57\" cy=\"53\" r=\"2.2\" fill=\"#B6F27A\"/><path d=\"M48 61l-4 7h8z\" fill=\"#2B2140\"/><path d=\"M33 72h30v8H33z\" fill=\"#F7F1E3\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M39 72v8M45 72v8M51 72v8M57 72v8\" stroke=\"#2B2140\" stroke-width=\"1.6\"/><path d=\"M68 40c3 6 1 10-2 12\" stroke=\"#C9BFA8\" stroke-width=\"1.6\" fill=\"none\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#EADFF5\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#9466C4\"/><path d=\"M46 14c10-6 22-2 24 6-8-2-14 0-20 4z\" fill=\"#D8463C\" stroke=\"#2B2140\" stroke-width=\"1.8\"/><path d=\"M22 50c0-20 12-30 26-30s26 10 26 30v26c0 6-10 10-26 10S22 82 22 76z\" fill=\"#B9C3CF\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M48 20v66\" stroke=\"#8D98A6\" stroke-width=\"2.4\"/><path d=\"M26 50h44v10H26z\" fill=\"#2B2140\"/><ellipse cx=\"38\" cy=\"55\" rx=\"4.5\" ry=\"2.6\" fill=\"#FFD95A\"/><ellipse cx=\"58\" cy=\"55\" rx=\"4.5\" ry=\"2.6\" fill=\"#FFD95A\"/><path d=\"M30 68h10M56 68h10M30 74h10M56 74h10\" stroke=\"#6E7887\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M62 32l4 4M30 36l3-3\" stroke=\"#6E7887\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"66\" cy=\"44\" r=\"2\" fill=\"#8D98A6\"/><circle cx=\"30\" cy=\"44\" r=\"2\" fill=\"#8D98A6\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#FBE2D8\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#E57A5C\"/><path d=\"M24 92c0-14 10-22 24-22s24 8 24 22z\" fill=\"#B9C3CF\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M30 80h36\" stroke=\"#6E7887\" stroke-width=\"2\"/><path d=\"M48 20c16 0 26 12 26 26 0 14-10 26-26 26S22 60 22 46c0-14 10-26 26-26z\" fill=\"#4FA56A\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M30 34c6 4 12 4 18 4s12 0 18-4\" stroke=\"#3C8456\" stroke-width=\"2\" fill=\"none\"/><path d=\"M34 26l4 6M48 22v8M62 26l-4 6\" stroke=\"#3C8456\" stroke-width=\"2\"/><path d=\"M22 40l12 4M74 40l-12 4\" stroke=\"#B9C3CF\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"38\" cy=\"48\" rx=\"6\" ry=\"6.5\" fill=\"#FFE27A\"/><ellipse cx=\"58\" cy=\"48\" rx=\"6\" ry=\"6.5\" fill=\"#FFE27A\"/><rect x=\"36.8\" y=\"42.5\" width=\"2.4\" height=\"11\" rx=\"1.2\" fill=\"#2B2140\"/><rect x=\"56.8\" y=\"42.5\" width=\"2.4\" height=\"11\" rx=\"1.2\" fill=\"#2B2140\"/><circle cx=\"44\" cy=\"60\" r=\"1.4\" fill=\"#2B2140\"/><circle cx=\"52\" cy=\"60\" r=\"1.4\" fill=\"#2B2140\"/><path d=\"M48 66v8l-3 4M48 74l3 4\" stroke=\"#D8463C\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#DDD6EE\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#4E3E8A\"/><path d=\"M78 10v80\" stroke=\"#8A5A36\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M78 4l6 12h-12z\" fill=\"#CFE6EE\" stroke=\"#2B2140\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M48 8l16 22v46c0 6-8 12-16 12s-16-6-16-12V30z\" fill=\"#2F3F5E\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M48 8l16 22H32z\" fill=\"#3F5A80\" stroke=\"#2B2140\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"24\" r=\"3\" fill=\"#5FE3D2\"/><path d=\"M36 44h24l-4 12H40z\" fill=\"#14202E\"/><ellipse cx=\"42\" cy=\"50\" rx=\"3.4\" ry=\"2.4\" fill=\"#5FE3D2\"/><ellipse cx=\"54\" cy=\"50\" rx=\"3.4\" ry=\"2.4\" fill=\"#5FE3D2\"/><path d=\"M38 64h20M38 70h20M40 76h16\" stroke=\"#4E6A90\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M20 70c2-10 6-16 12-18M76 52\" stroke=\"#5FE3D2\" stroke-width=\"1.4\" fill=\"none\" opacity=\".6\"/></svg>"];
+const BOSS_SVGS=["<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#1F3F3C\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#2F6B66\"/><path d=\"M70 20l12 40\" stroke=\"#7A4B2A\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"68\" cy=\"16\" r=\"10\" fill=\"#8A5A36\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M62 10l-3-3M72 8l2-4M76 18l4 0\" stroke=\"#D9D2C2\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M14 70c0-26 14-42 34-42s34 16 34 42c0 14-16 22-34 22S14 84 14 70z\" fill=\"#9DB08F\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M24 50c8-6 16-6 22-2M72 50c-8-6-16-6-22-2\" stroke=\"#2B2140\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"58\" r=\"5\" fill=\"#FFE27A\"/><circle cx=\"60\" cy=\"58\" r=\"5\" fill=\"#FFE27A\"/><circle cx=\"36\" cy=\"59\" r=\"2.4\" fill=\"#2B2140\"/><circle cx=\"60\" cy=\"59\" r=\"2.4\" fill=\"#2B2140\"/><path d=\"M30 76c10-4 26-4 36 0v6c-10 4-26 4-36 0z\" fill=\"#2B2140\"/><path d=\"M34 76v-5l3 4M60 76v-5l-3 4\" fill=\"#F7F1E3\" stroke=\"#F7F1E3\" stroke-width=\"1\"/><path d=\"M20 60l8-4M22 56l2 6M26 54l2 6\" stroke=\"#5A3C2E\" stroke-width=\"1.6\"/><path d=\"M62 36h12M64 33v6M68 33v6M72 33v6\" stroke=\"#5A3C2E\" stroke-width=\"1.6\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#1E2E4E\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#33528A\"/><path d=\"M26 30l4-16 8 10 10-14 10 14 8-10 4 16z\" fill=\"#EDE3C8\" stroke=\"#2B2140\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"16\" r=\"3\" fill=\"#D8463C\"/><circle cx=\"30\" cy=\"16\" r=\"2\" fill=\"#EDE3C8\" stroke=\"#2B2140\"/><circle cx=\"66\" cy=\"16\" r=\"2\" fill=\"#EDE3C8\" stroke=\"#2B2140\"/><path d=\"M16 58c0-18 14-30 32-30s32 12 32 30c0 12-6 18-14 20v10H30V78c-8-2-14-8-14-20z\" fill=\"#F7F1E3\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M26 58c0-7 5-11 10-11s10 4 10 11-5 10-10 10-10-3-10-10zM50 58c0-7 5-11 10-11s10 4 10 11-5 10-10 10-10-3-10-10z\" fill=\"#2B2140\"/><circle cx=\"37\" cy=\"59\" r=\"3.2\" fill=\"#FF4A3D\"/><circle cx=\"59\" cy=\"59\" r=\"3.2\" fill=\"#FF4A3D\"/><path d=\"M48 68l-4 8h8z\" fill=\"#2B2140\"/><path d=\"M32 80h32\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M38 78v10M44 78v10M50 78v10M56 78v10\" stroke=\"#2B2140\" stroke-width=\"1.6\"/><path d=\"M66 36l-4 8 3 4\" stroke=\"#B9AE95\" stroke-width=\"1.6\" fill=\"none\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#22163A\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#4B2F78\"/><g fill=\"#C79BFF\" opacity=\".55\"><circle cx=\"16\" cy=\"30\" r=\"2\"/><circle cx=\"82\" cy=\"24\" r=\"2.4\"/><circle cx=\"78\" cy=\"70\" r=\"1.8\"/><circle cx=\"14\" cy=\"72\" r=\"1.6\"/></g><path d=\"M48 8c22 8 34 30 34 56 0 14-4 24-8 28H22c-4-4-8-14-8-28 0-26 12-48 34-56z\" fill=\"#6A3FA0\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M48 22c14 6 22 20 22 38 0 10-3 18-6 22H32c-3-4-6-12-6-22 0-18 8-32 22-38z\" fill=\"#1A1230\"/><ellipse cx=\"39\" cy=\"54\" rx=\"5\" ry=\"3\" fill=\"#C79BFF\"/><ellipse cx=\"57\" cy=\"54\" rx=\"5\" ry=\"3\" fill=\"#C79BFF\"/><ellipse cx=\"39\" cy=\"54\" rx=\"2\" ry=\"1.4\" fill=\"#fff\"/><ellipse cx=\"57\" cy=\"54\" rx=\"2\" ry=\"1.4\" fill=\"#fff\"/><path d=\"M40 70c5 3 11 3 16 0\" stroke=\"#C79BFF\" stroke-width=\"1.8\" fill=\"none\" opacity=\".7\"/><path d=\"M44 84l4 6 4-6\" fill=\"#E8C35A\" stroke=\"#2B2140\" stroke-width=\"1.4\"/><circle cx=\"48\" cy=\"84\" r=\"3\" fill=\"#9BF2E0\" stroke=\"#2B2140\" stroke-width=\"1.2\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"96\" height=\"96\" fill=\"#3A1712\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#8C2E1F\"/><path d=\"M14 92c2-14 8-20 8-30 6 8 4 14 10 20M82 92c-2-14-8-20-8-30-6 8-4 14-10 20\" fill=\"#FF9B3D\" stroke=\"#C4461F\" stroke-width=\"1.6\"/><path d=\"M48 14c20 2 32 18 32 38 0 16-10 30-32 36-22-6-32-20-32-36 0-20 12-36 32-38z\" fill=\"#2E8C5A\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M48 26c10 2 16 12 16 24 0 12-6 22-16 26-10-4-16-14-16-26 0-12 6-22 16-24z\" fill=\"#6FC68A\"/><path d=\"M30 24c-4-10-2-16 2-20 2 8 6 12 10 14M66 24c4-10 2-16-2-20-2 8-6 12-10 14\" fill=\"#2B2140\"/><ellipse cx=\"40\" cy=\"46\" rx=\"5.5\" ry=\"6\" fill=\"#FF4A3D\"/><ellipse cx=\"56\" cy=\"46\" rx=\"5.5\" ry=\"6\" fill=\"#FF4A3D\"/><rect x=\"39\" y=\"41\" width=\"2\" height=\"10\" rx=\"1\" fill=\"#2B2140\"/><rect x=\"55\" y=\"41\" width=\"2\" height=\"10\" rx=\"1\" fill=\"#2B2140\"/><path d=\"M38 62c6 4 14 4 20 0\" stroke=\"#2B2140\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M41 63l2 7 2-6M51 64l2 6 2-7\" fill=\"#fff\" stroke=\"#2B2140\" stroke-width=\"1\"/><path d=\"M24 50l-6 2M72 50l6 2\" stroke=\"#2B2140\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 96 96\" xmlns=\"http://www.w3.org/2000/svg\"><defs><radialGradient id=\"ogglow\"><stop offset=\"0\" stop-color=\"#E0242F\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#E0242F\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"96\" height=\"96\" fill=\"#1A0F24\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"#3A1F4E\"/><circle cx=\"48\" cy=\"54\" r=\"40\" fill=\"url(#ogglow)\"/><path d=\"M12 56c0-24 16-42 36-42s36 18 36 42c0 14-8 22-18 26v10H30V82c-10-4-18-12-18-26z\" fill=\"#E8DCC0\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M44 16l-4 12 6 6-4 10M70 30l-8 6 2 8\" stroke=\"#2B2140\" stroke-width=\"1.8\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M48 26l7 9-7 9-7-9z\" fill=\"#E0242F\" stroke=\"#2B2140\" stroke-width=\"1.8\"/><path d=\"M48 28l3 6-3 3\" fill=\"#FF8A8A\"/><path d=\"M22 58c0-8 6-12 12-12s12 4 12 12-6 11-12 11-12-3-12-11zM50 58c0-8 6-12 12-12s12 4 12 12-6 11-12 11-12-3-12-11z\" fill=\"#2B2140\"/><circle cx=\"34\" cy=\"59\" r=\"3\" fill=\"#FF4A3D\"/><circle cx=\"62\" cy=\"59\" r=\"3\" fill=\"#FF4A3D\"/><path d=\"M48 70l-5 8h10z\" fill=\"#2B2140\"/><path d=\"M30 84h36\" stroke=\"#2B2140\" stroke-width=\"2\"/><path d=\"M36 82v10M42 82v10M48 82v10M54 82v10M60 82v10\" stroke=\"#2B2140\" stroke-width=\"1.6\"/></svg>"];
+function monSvg(L){ return MON_SVGS[Math.min(5,Math.max(1,L||1))-1]||MONSTER_SVG; }
+function bossSvg(L){ return BOSS_SVGS[Math.min(5,Math.max(1,L||1))-1]||BOSS_SVG; }
+function enemySvg(e){ const L=(e&&e.lvl)||lvl(); return e&&e.type==='boss'?bossSvg(L):monSvg(L); }
 function openCine(cls,html,dur,tap){
   const el=$('cine'); el.className='cine show '+cls; el.innerHTML=`<div class="bg"></div><div class="bar t"></div><div class="bar b"></div>${html}${tap?'<div class="skip">TAP TO CONTINUE</div>':''}`;
   clearTimeout(openCine.t); openCine.t=setTimeout(closeCine,dur);
@@ -2753,21 +2924,23 @@ function encounterFx(e){
       <div class="title">${boss?'BOSS BATTLE':'A MONSTER APPEARS'}</div>
       <div class="vs"><div class="l"><div class="portrait">${AVATARS[d].svg}</div><div class="nm">HERO</div></div>
         <div class="vsTxt">VS</div>
-        <div class="r${boss?' boss':''}"><div class="portrait">${boss?BOSS_SVG:MONSTER_SVG}</div><div class="nm">${(e.name&&e.name!=='Monster'&&e.name!=='Boss')?e.name:(boss?'BOSS':'MONSTER')}</div></div></div>
+        <div class="r${boss?' boss':''}"><div class="portrait">${enemySvg(e)}</div><div class="nm">${(e.name&&e.name!=='Monster'&&e.name!=='Boss')?e.name:(boss?'BOSS':'MONSTER')}</div></div></div>
       ${(!boss && e.roll)?`<div class="hpCalc" aria-label="HP = area ${e.base} plus roll ${e.roll} = ${e.max}"><span class="hcBox"><small>AREA</small><b>${e.base}</b></span><span class="hcOp">+</span>${dieHTML(e.roll,'hcDie')}<span class="hcOp">=</span><span class="hcBox hcHp"><small>HP</small><b>${e.max}</b></span></div>`:''}
-      <div class="statRow">${(!boss && e.roll)?'':`<span>HP ${e.max}</span>`}<span>Hits ${e.dmg}</span><span>+${e.xp} XP${e.gold?' +'+e.gold+' G':''}</span></div></div>`,2400,true);
+      <div class="statRow">${(!boss && e.roll)?'':`<span>HP ${e.max}</span>`}<span>Hits ${e.dmg}</span><span>+${e.xp} XP${e.gold?' +'+e.gold+' G':''}${(boss&&e.xp)?' +Item (5+)':''}</span></div></div>`,2400,true);
     try{ navigator.vibrate && navigator.vibrate(boss?[200,80,200]:[90]); }catch(err){}
   },2400);
 }
-function strikeFx(kind,dmg,name){
+function strikeFx(kind,dmg,name,calc){
   queueFx(()=>{
     let html;
+    const SH='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/></svg>';
+    const math = calc ? `<div class="dmgCalc" aria-label="${calc.atk} attack minus ${calc.armor} armor equals ${dmg}"><span class="dcBox atk"><small>ATTACK</small><b>${calc.atk}</b></span><span class="dcOp">−</span><span class="dcBox arm"><small>ARMOR</small><b>${SH}${calc.armor}</b></span><span class="dcOp">=</span><span class="dcBox res${dmg?'':' zero'}"><small>DAMAGE</small><b>${dmg}</b></span></div>` : '';
     if(kind==='freeze') html=`<div class="stage"><div class="kicker">${name.toUpperCase()}</div><div class="hitNum freeze">FROZEN</div><div class="subt">It cannot strike back this turn.</div></div>`;
-    else if(kind==='block') html=`<div class="stage"><svg class="shieldBig" viewBox="0 0 24 24" fill="#5B9BF8" stroke="#CFE0FF" stroke-width="1.2"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/></svg><div class="hitNum block">BLOCKED</div><div class="subt">Your armor absorbs the whole blow.</div></div>`;
-    else html=`<span class="claw k1"></span><span class="claw k2"></span><span class="claw k3"></span><div class="stage"><div class="kicker">${name.toUpperCase()} STRIKES BACK</div><div class="hitNum">−${dmg}</div><div class="subt">HP ${state.hp} / ${DEFS.hp.max}${state.armor?` · armor blocked ${state.armor}`:''}</div></div>`;
-    openCine(kind==='hit'?'strike':kind,html,1500,false);
+    else if(kind==='block') html=`<div class="stage"><svg class="shieldBig" viewBox="0 0 24 24" fill="#5B9BF8" stroke="#CFE0FF" stroke-width="1.2"><path d="M12 3l7 3v5c0 4.5-3 8-7 10c-4-2-7-5.5-7-10V6z"/></svg><div class="hitNum block">BLOCKED</div>${math}<div class="subt">Your armor absorbs the whole blow.</div></div>`;
+    else html=`<span class="claw k1"></span><span class="claw k2"></span><span class="claw k3"></span><div class="stage"><div class="kicker">${name.toUpperCase()} STRIKES BACK</div><div class="hitNum">−${dmg}</div>${math}<div class="subt">HP ${state.hp} / ${DEFS.hp.max}${state.armor?` · armor blocked ${state.armor}`:''}</div></div>`;
+    openCine(kind==='hit'?'strike':kind,html,calc?2400:1500,false);
     if(kind==='hit'){ const m=document.querySelector('main'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); try{ navigator.vibrate && navigator.vibrate([120,40,160]); }catch(err){} }
-  },1500);
+  },calc?2400:1500);
 }
 function victoryFx(final,e){
   queueFx(()=>{
@@ -2834,7 +3007,7 @@ function recapFx(h0,h1,f0,e){
       <div class="rcBar"><i class="lost" style="width:${v0/max*100}%"></i><i class="now" style="width:${v0/max*100}%;background:${col}" data-to="${v1/max*100}"></i></div>
       ${v0!==v1?`<div class="rcDelta">−${v0-v1}</div>`:'<div class="rcDelta zero">no damage</div>'}</div>`;
     openCine('recap'+(h1<=4?' danger':''),`<div class="stage"><div class="kicker">END OF ROUND</div>
-      <div class="rcRow">${side('rcHero',AVATARS[d].svg,'HERO',h0,h1,hmax,'#6DAA5C')}<div class="rcVs">VS</div>${side('rcFoe',boss?BOSS_SVG:MONSTER_SVG,name.toUpperCase(),f0,f1,fmax,'#E4572E')}</div>
+      <div class="rcRow">${side('rcHero',AVATARS[d].svg,'HERO',h0,h1,hmax,'#6DAA5C')}<div class="rcVs">VS</div>${side('rcFoe',enemySvg(e),name.toUpperCase(),f0,f1,fmax,'#E4572E')}</div>
       ${h1<=4?'<div class="rcWarn">Your health is low!</div>':''}</div>`,2000,false);
     setTimeout(()=>{ document.querySelectorAll('#cine .rcBar .now').forEach(b=>b.style.width=b.dataset.to+'%'); },350);
   },2000);
@@ -2849,21 +3022,27 @@ function showResult(title,sub,color){
 }
 function openInfo(){
   const L=lvl(); let h='<thead><tr class="tblGroup"><th></th><th class="g" colspan="2">Monster</th><th class="g" colspan="3">Boss</th></tr><tr><th>Lv</th><th>Hits</th><th>XP</th><th>HP</th><th>Hits</th><th>Reward</th></tr></thead><tbody>';
-  for(let i=0;i<5;i++) h+=`<tr class="${i+1===L?'cur':''}"><td>${i+1}</td><td>${MON_DMG[i]}</td><td>${MON_XP[i]}</td><td>${BOSS_HP[i]}</td><td>${BOSS_DMG[i]}</td><td>${i===4?'Win':`${BOSS_XP[i]} XP · ${BOSS_GOLD[i]} G`}</td></tr>`;
+  for(let i=0;i<5;i++) h+=`<tr class="${i+1===L?'cur':''}"><td>${i+1}</td><td>${MON_DMG[i]}</td><td>${MON_XP[i]}</td><td>${BOSS_HP[i]}</td><td>${BOSS_DMG[i]}</td><td>${i===4?'Win':`${BOSS_XP[i]} XP · ${BOSS_GOLD[i]} G · Item 5+`}</td></tr>`;
   $('infoTbl').innerHTML=h+'</tbody>';
   $('infoScrim').classList.add('show'); $('infoClose').focus();
+}
+
+function foeReward(e){
+  const ic=(k,c)=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="${c}" aria-hidden="true">${ICO[k]}</svg>`;
+  if(e.type==='boss' && !e.xp) return `<div class="foeReward"><small>Reward</small><span class="rwc win">🏆 Win the game</span></div>`;
+  return `<div class="foeReward"><small>Reward</small><span class="rwc xp">${ic('xp','#8E5CC7')}+${e.xp} XP</span>${e.gold?`<span class="rwc gd">${ic('gold','#E3A21A')}+${e.gold} Gold</span>`:''}${e.type==='boss'?`<span class="rwc it">🎁 Item on 5+</span>`:''}</div>`;
 }
 function renderFoe(){
   const box=$('foeBox'), e=state.enemy, L=lvl();
   if(!e && $('battle').classList.contains('show')) return; // keep the beaten foe on screen while the popup closes
   box.closest('.card').classList.toggle('noFoe', !e);
   if(!e){
-    box.innerHTML=`<div class="foeIdle"><div class="idlePic" aria-hidden="true">${MONSTER_SVG}</div><div><b>No enemy right now</b><p>When your room card shows a monster, tap <em>Fight monster</em> on the Map page.</p></div></div>
+    box.innerHTML=`<div class="foeIdle"><div class="idlePic" aria-hidden="true">${monSvg(lvl())}</div><div><b>No enemy right now</b><p>When your room card shows a monster, tap <em>Fight monster</em> on the Map page.</p></div></div>
     <div class="idleRow"><span>Lv ${L} · Area ${state.area||1}/${MAX_AREA}</span><button class="infoBtn" data-info="1" aria-label="Show enemy damage table"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></button></div>
     <button class="chip toMap" data-goto="map">Back to the Map →</button>`;
   } else {
     const pct=e.hp/e.max*100;
-    box.innerHTML=`<div class="foeCard${e.type==='boss'?' boss':''}"><div class="foePic">${e.type==='boss'?BOSS_SVG:MONSTER_SVG}</div><div class="foeInfo"><div class="foeTop"><div class="foeName">${e.name||(e.type==='boss'?'Boss':'Monster')} <small>Lv ${L}</small></div><button class="infoBtn" data-info="1" aria-label="Show enemy damage table"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></button></div><div class="foeHpRow"><span class="hpI"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>${e.hp}</b><small>/ ${e.max}</small>${e.roll?`<span class="hpFrom">area ${e.base} + ${dieHTML(e.roll,'miniDie')}</span>`:''}</div><div class="foeBar" aria-hidden="true"><div style="width:${pct}%"></div></div><div class="foeIcons"><span class="fi atk" title="Damage you take after armor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>${Math.max(0,e.dmg-state.armor)}</span><span class="fi rw" title="Reward"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>+${e.xp}</span>${e.gold?`<span class="fi gd" title="Gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>+${e.gold}</span>`:''}${e.frozen?`<span class="fi ice" title="Frozen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg></span>`:''}${e.poisoned?`<span class="fi poison" title="Poisoned +5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>+5</span>`:''}</div></div></div>`;
+    box.innerHTML=`<div class="foeCard${e.type==='boss'?' boss':''}"><div class="foePic">${enemySvg(e)}</div><div class="foeInfo"><div class="foeTop"><div class="foeName">${e.name||(e.type==='boss'?'Boss':'Monster')} <small>Lv ${L}</small></div><button class="infoBtn" data-info="1" aria-label="Show enemy damage table"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></button></div><div class="foeHpRow"><span class="hpI"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>${e.hp}</b><small>/ ${e.max}</small>${e.roll?`<span class="hpFrom">area ${e.base} + ${dieHTML(e.roll,'miniDie')}</span>`:''}</div><div class="foeBar" aria-hidden="true"><div style="width:${pct}%"></div></div><div class="foeIcons"><span class="fi atk" title="Its attack minus your armor = damage you take"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>${state.armor?`<span class="fiCalc">${e.dmg} − ${state.armor}🛡 =</span> `:''}${Math.max(0,e.dmg-state.armor)}</span>${e.frozen?`<span class="fi ice" title="Frozen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg></span>`:''}${e.poisoned?`<span class="fi poison" title="Poisoned +5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>+5</span>`:''}</div>${foeReward(e)}</div></div>`;
 
   }
   const deal=$('dealBtn');
@@ -2901,7 +3080,6 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-stat]'); 
 $('castOk').onclick=()=>$('castPop').classList.remove('show');
 $('castPop').addEventListener('click',e=>{ if(e.target===$('castPop')) $('castPop').classList.remove('show'); });
 $('nextArea').onclick=nextArea;
-$('bossPic').innerHTML=BOSS_SVG;
 $('mapBoss').onclick=()=>{ if(isBossArea() && !bossBeaten(lvl()) && !state.enemy) startFight('boss'); };
 $('mapSpells').addEventListener('click',e=>{ const b=e.target.closest('[data-mspell]'); if(!b||b.disabled) return;
   if(state.spells.length>=MAX_SPELLS) return;
@@ -3049,28 +3227,43 @@ renderNrDice();
 function setDiceMode(m,quiet){ diceMode=m; try{ localStorage.setItem('dungeon-dice-mode',m); }catch(e){} render(); renderNrDice(); if(quiet) return; toast(m==='real'?'My dice: roll your own dice and tap the results':'In-app: the app rolls the dice for you'); }
 let pickResolve=null, pickVals=[];
 // returns a Promise of n dice values; in app mode resolves at once with random rolls
-function getDice(n,title,note){
+function getDice(n,title,note,opts){
+  opts=opts||{};
   if(!realDice()) return Promise.resolve(Array.from({length:n},d6));
   return new Promise(res=>{
-    pickResolve=res; pickVals=Array(n).fill(0);
+    pickResolve=res; pickVals=Array(n).fill(0); pickChains=Array.from({length:n},()=>[]); pickBonus=!!opts.bonus;
     $('pickH').textContent=title; $('pickP').textContent=note||'Roll your real dice, then tap the face each one shows.';
-    const rows=$('pickRows'); rows.innerHTML='';
-    for(let k=0;k<n;k++){
-      const r=document.createElement('div'); r.className='pickRow';
-      r.innerHTML=`<div class="pl">${n>1?'Die '+(k+1):'Your die'}</div><div class="faces6">`+[1,2,3,4,5,6].map(v=>`<button class="faceBtn f${v}" data-k="${k}" data-v="${v}" aria-pressed="false" aria-label="${n>1?'Die '+(k+1)+': ':''}${v}">`+[0,1,2,3,4,5,6,7,8].map(p=>`<i style="visibility:${PIPS[v].includes(p)?'visible':'hidden'}"></i>`).join('')+`</button>`).join('')+`</div>`;
-      rows.appendChild(r);
-    }
-    $('pickOk').disabled=true;
+    renderPick();
     $('pickScrim').classList.add('show');
-    setTimeout(()=>{ const f=rows.querySelector('.faceBtn'); f&&f.focus(); },50);
+    setTimeout(()=>{ const f=$('pickRows').querySelector('.faceBtn'); f&&f.focus(); },50);
   });
 }
+let pickChains=[], pickBonus=false;
 function closePick(vals){ $('pickScrim').classList.remove('show'); const r=pickResolve; pickResolve=null; r&&r(vals); }
+function renderPick(){
+  const rows=$('pickRows'), n=pickVals.length; rows.innerHTML='';
+  const faces=(k,j,cur,lbl)=>`<div class="faces6">`+[1,2,3,4,5,6].map(v=>`<button class="faceBtn f${v}" data-k="${k}" data-j="${j}" data-v="${v}" aria-pressed="${cur===v}" aria-label="${lbl} shows ${v}">${[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS[v].includes(i)?' style="visibility:visible"':''}></i>`).join('')}</button>`).join('')+`</div>`;
+  for(let k=0;k<n;k++){
+    const name = n>1?'Die '+(k+1):'Your die', ch=pickChains[k];
+    const r=document.createElement('div'); r.className='pickRow';
+    r.innerHTML=`<div class="pl">${name}</div>`+faces(k,0,pickVals[k],name); rows.appendChild(r);
+    if(!pickBonus) continue;
+    // a 6 earns a bonus die (and a bonus 6 earns another); a bonus 1 makes the whole die miss
+    let j=1, prev=pickVals[k];
+    while(prev===6){
+      const b=document.createElement('div'); b.className='pickRow bonus';
+      b.innerHTML=`<div class="pl">＋ Bonus for ${name.toLowerCase()} <small>optional · a 1 misses</small></div>`+faces(k,j,ch[j]||0,'Bonus die '+j); rows.appendChild(b);
+      prev=ch[j]||0; j++;
+    }
+  }
+  $('pickOk').disabled=pickVals.some(v=>!v);
+}
 $('pickRows').addEventListener('click',e=>{ const b=e.target.closest('.faceBtn'); if(!b) return;
-  const k=Number(b.dataset.k); pickVals[k]=Number(b.dataset.v);
-  b.parentNode.querySelectorAll('.faceBtn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  $('pickOk').disabled=pickVals.some(v=>!v); });
-$('pickOk').onclick=()=>{ if(pickVals.every(v=>v)) closePick(pickVals.slice()); };
+  const k=Number(b.dataset.k), j=Number(b.dataset.j||0), v=Number(b.dataset.v);
+  if(j===0){ pickVals[k]=v; pickChains[k]=[v]; }
+  else { const ch=pickChains[k]; ch.length=j; ch[j]=v; }
+  renderPick(); });
+$('pickOk').onclick=()=>{ if(!pickVals.every(v=>v)) return; closePick(pickBonus? pickChains.map((c,k)=>{ const out=[pickVals[k]]; for(let j=1;j<c.length;j++){ if(!c[j]) break; out.push(c[j]); } return out; }) : pickVals.slice()); };
 $('pickCancel').onclick=()=>closePick(null);
 $('pickScrim').addEventListener('click',e=>{ if(e.target===$('pickScrim')) closePick(null); });
 $('modeApp').onclick=()=>setDiceMode('app');
@@ -3111,9 +3304,9 @@ function showRoll(chains, attack, label, fresh){
 async function roll(n,label,attack){
   if(!attack && state.enemy) return; // no free rolls during a fight
   if(attack){
-    const vals=await getDice(n, `Attack · ${n} ${n>1?'dice':'die'}`, 'Roll your attack dice and tap what each one shows. A 1 misses; a 6 can earn a bonus die.');
+    const vals=await getDice(n, `Attack · ${n} ${n>1?'dice':'die'}`, 'Roll your attack dice and tap what each one shows. A 1 misses; a 6 lets you roll a bonus die.', {bonus:true});
     if(!vals) return;
-    const chains=vals.map(v=>[v]);
+    const chains=vals.map(v=>Array.isArray(v)?v:[v]);
     lastAttack={label,chains}; state.atk=lastAttack;
     const r=showRoll(chains,true,label,chains.map((_,i)=>i));
     addLog(`Attack ${label}: ${r.parts.join(', ')} → ${r.allMiss?'miss':r.total+' dmg'}`);
@@ -3242,7 +3435,63 @@ function rollPopup(vals,title,resultText,cb){
 }
 $('rollPop').addEventListener('click',()=>{ if($('rpRes').classList.contains('show')) closeRollPop(); });
 
-$('appVer').textContent='Rogue Sidekick · version '+APP_VERSION;
+$('appVer').textContent='Rogue Sidekick · version '+APP_VERSION; $('verTag').textContent='v'+APP_VERSION;
+
+// how-to: enemy reference tables (with avatars)
+(function(){
+  const row=(svg,lv,name,cols)=>`<tr><td class="ht"><span class="htPic">${svg}</span><span><b>${name}</b><small>Lv ${lv} · ${LEVEL_NAMES[lv-1]}</small></span></td>${cols.map(c=>`<td>${c}</td>`).join('')}</tr>`;
+  let m='<table><thead><tr><th>Monster</th><th>Hits</th><th>XP</th></tr></thead><tbody>';
+  for(let i=0;i<5;i++) m+=row(monSvg(i+1),i+1,MON_NAMES[i],[MON_DMG[i],'+'+MON_XP[i]]);
+  $('helpMon').innerHTML=m+'</tbody></table>';
+  let b='<table><thead><tr><th>Boss</th><th>HP</th><th>Hits</th><th>Reward</th></tr></thead><tbody>';
+  for(let i=0;i<5;i++) b+=row(bossSvg(i+1),i+1,BOSS_NAMES[i],[BOSS_HP[i],BOSS_DMG[i], i===4?'Win!':`+${BOSS_XP[i]} XP<br>+${BOSS_GOLD[i]} Gold<br>Item on 5+`]);
+  $('helpBoss').innerHTML=b+'</tbody></table>';
+})();
+
+// ===================== boss item reward (Treasure card item table, 1d6) =====================
+const ITEMS=[
+  {v:1,name:'Armor Piece',fx:'+1 Armor',kind:'armor'},
+  {v:2,name:'Fireball Spell',fx:'+8 dmg',kind:'spell',spell:'fire'},
+  {v:3,name:'Poison Spell',fx:'+5 dmg / turn',kind:'spell',spell:'poison'},
+  {v:4,name:'Better Weapon',fx:'+2 XP',kind:'xp'},
+  {v:5,name:'Ice Spell',fx:'freeze 1 turn',kind:'spell',spell:'ice'},
+  {v:6,name:'Healing Spell',fx:'+8 HP',kind:'spell',spell:'heal'}];
+function itemIcon(it){ const svg=(k,c)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="${c}">${ICO[k]}</svg>`;
+  return it.kind==='spell'?svgI(it.spell,22):it.kind==='armor'?svg('armor','#4C8FD6'):svg('xp','#8E5CC7'); }
+function itemTable(hit){ return ITEMS.map(it=>`<div class="itLine${it.v===hit?' hit':''}">${dieHTML(it.v,'itD')}<span class="itIc">${itemIcon(it)}</span><b>${it.name}</b><small>${it.fx}</small></div>`).join(''); }
+$('helpItems').innerHTML=itemTable(0);
+function waitCine(fn){ const w=Math.max(0,Math.max(cineUntil,slashUntil)-Date.now()); setTimeout(fn,w+150); }
+function bossItem(){
+  return new Promise(done=>{
+    const rollOne=(title,note,cb)=>{ $('itemScrim').classList.remove('show');
+      getDice(1,title,note).then(v=>{ const val=v?v[0]:null; if(!val){ $('itemScrim').classList.add('show'); return; }
+        if(!realDice()) rollPopup([val],'','',()=>cb(val)); else cb(val); }); };
+    const open=()=>{ $('itemH').textContent='Treasure time!'; $('itP').textContent='Roll a die: on a 5 or 6 the boss was hiding an item.'; $('itTbl').innerHTML=chanceRow(0);
+      $('itBtns').innerHTML='<button class="dockBtn go" id="itRoll">Roll for treasure</button>'; $('itemScrim').classList.add('show');
+      $('itRoll').onclick=()=>rollOne('Treasure roll','Roll one die. 5 or more finds an item.',v=>{
+        $('itTbl').innerHTML=chanceRow(v); $('itemScrim').classList.add('show');
+        if(v<5){ addLog(`Boss treasure roll: ${v} · no item`); $('itemH').textContent='No item this time'; $('itP').textContent=`You rolled ${v}. You need a 5 or 6 to find an item.`;
+          $('itBtns').innerHTML='<button class="dockBtn go" id="itOk">Onward</button>'; $('itOk').onclick=finish; return; }
+        addLog(`Boss treasure roll: ${v} · item found`);
+        $('itemH').textContent='You found an item!'; $('itP').textContent=`You rolled ${v}. Roll again to see which item.`;
+        $('itBtns').innerHTML='<button class="dockBtn go" id="itRoll2">Roll for item</button>';
+        $('itRoll2').onclick=()=>rollOne('Item roll','Roll one die for the item you found.',show); }); };
+    const chanceRow=(v)=>`<div class="itChance">${[1,2,3,4,5,6].map(n=>`<span class="ic${n>=5?' good':''}${n===v?' hit':''}">${dieHTML(n,'itD')}</span>`).join('')}<small>${v? (v>=5?'Item found!':'No item') : '5 or 6 finds an item'}</small></div>`;
+    const finish=()=>{ $('itemScrim').classList.remove('show'); save(); render(); done(); };
+    const show=(val)=>{ const it=ITEMS[val-1]; snapshot();
+      $('itemH').textContent=it.name+'!'; $('itTbl').innerHTML=itemTable(val); $('itemScrim').classList.add('show');
+      if(it.kind==='armor'){ const b=state.armor; state.armor=Math.min(5,state.armor+1); addLog(`Boss item: ${it.name} · Armor ${b} → ${state.armor}`); $('itP').textContent= state.armor>b?`Armor ${b} → ${state.armor}.`:'Your armor is already at the maximum.'; ok(); }
+      else if(it.kind==='xp'){ gainXp(2); addLog(`Boss item: ${it.name} · +2 XP`); $('itP').textContent='+2 XP.'; ok(); }
+      else if(state.spells.length<MAX_SPELLS){ state.spells.push(it.spell); addLog(`Boss item: ${it.name}`); $('itP').textContent=`${SPELLS[it.spell].name} added to your spells.`; ok(); }
+      else { $('itP').textContent=`Your spell slots are full. Swap one for ${SPELLS[it.spell].name}, or leave it.`;
+        $('itBtns').innerHTML=state.spells.map((k,i)=>`<button class="dockBtn" data-swap="${i}">Swap out ${SPELLS[k].name}</button>`).join('')+'<button class="dockBtn" id="itSkip">Leave it</button>';
+        $('itBtns').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{ const i=Number(b.dataset.swap), old=state.spells[i]; state.spells[i]=it.spell; addLog(`Boss item: ${it.name} · swapped out ${SPELLS[old].name}`); finish(); });
+        $('itSkip').onclick=()=>{ addLog(`Boss item: ${it.name} · left behind (slots full)`); finish(); }; }
+      function ok(){ $('itBtns').innerHTML='<button class="dockBtn go" id="itOk">Onward</button>'; $('itOk').onclick=finish; render(); }
+    };
+    waitCine(open);
+  });
+}
 // ===================== SOUND EFFECTS (synthesised, works offline) =====================
 let soundOn=true; try{ soundOn=localStorage.getItem('sidekick-sound')!=='off'; }catch(e){}
 let AC=null, master=null;
