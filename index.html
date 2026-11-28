@@ -1952,6 +1952,56 @@ html[data-theme="dark"] .lvDone{background:linear-gradient(180deg,#D9443A,#B2332
 .itChance .die.itD i{width:5px;height:5px;background:#2B2140}
 .itChance small{flex-basis:100%;text-align:center;font-weight:800;color:var(--sub);font-size:12px}
 html[data-theme="dark"] .itChance{background:rgba(255,255,255,.06)}
+/* "Roll your dice now!" call-out for My dice mode: a torn parchment war banner with a wax die seal */
+#pickScrim .rollCall{position:fixed;left:50%;top:50%;z-index:5;pointer-events:none;opacity:0;transform:translate(-50%,-50%);width:min(318px,80vw)}
+#pickScrim .rollCall.go{animation:rcIn 2.1s ease forwards}
+.rcBan{position:relative;transform-origin:50% 50%}
+#pickScrim .rollCall.go .rcBan{animation:rcUnfurl 2.1s cubic-bezier(.3,1.5,.5,1) forwards}
+.rcTail{position:absolute;top:20px;bottom:-10px;width:44px;z-index:0;background:linear-gradient(180deg,#C8402A,#8E2416);filter:drop-shadow(0 4px 0 rgba(60,15,6,.45))}
+.rcTail.l{left:-22px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%);transform:rotate(-4deg)}
+.rcTail.r{right:-22px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%);transform:rotate(4deg)}
+.rcPaper{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:12px 14px 12px 12px;transform:rotate(-2deg)}
+.rcPaper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tex),linear-gradient(180deg,#FFF7E6,#F1DDB6);border-radius:6px;
+  filter:url(#cutA) drop-shadow(0 6px 0 rgba(120,80,30,.35)) drop-shadow(0 14px 22px rgba(20,8,40,.5))}
+.rcPaper::after{content:"";position:absolute;left:10px;right:10px;top:7px;bottom:7px;z-index:-1;border:2px dashed rgba(142,36,22,.35);border-radius:4px;filter:url(#cutB)}
+.rcSeal{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;position:relative;transform:rotate(-12deg);
+  background:radial-gradient(circle at 35% 30%,#E5573F,#A82A1A 62%,#7A1A0E);box-shadow:0 3px 0 #5E140A,inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25)}
+.rcSeal::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:#A82A1A;
+  clip-path:polygon(50% 0,62% 6%,75% 3%,82% 14%,95% 18%,94% 31%,100% 42%,94% 54%,99% 66%,90% 76%,88% 90%,75% 92%,64% 100%,52% 94%,40% 100%,30% 92%,16% 93%,12% 80%,2% 70%,6% 57%,0 45%,6% 33%,4% 19%,16% 14%,24% 3%,37% 6%)}
+.rcSeal .rcDie{width:28px;height:28px;border-radius:8px;background:#FFF3DC;box-shadow:0 2px 0 #5E140A;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:4px;gap:1px}
+.rcSeal .rcDie i{border-radius:50%;background:#8E2416;visibility:hidden;margin:1px}
+.rcTxt{font-family:'Baloo 2',Nunito,sans-serif;color:#3A2410;line-height:1.05;min-width:0}
+.rcTxt b{display:block;font-weight:800;font-size:min(22px,5.5vw);letter-spacing:.2px;white-space:nowrap;color:#8E2416;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.rcTxt small{display:block;font-family:Nunito,sans-serif;font-weight:700;font-size:13px;color:#6B4A22;margin-top:3px;font-style:italic}
+html[data-theme="dark"] .rcPaper::before{background:var(--tex),linear-gradient(180deg,#3A3159,#2C2546);filter:url(#cutA) drop-shadow(0 6px 0 rgba(0,0,0,.45)) drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+html[data-theme="dark"] .rcPaper::after{border-color:rgba(255,179,140,.35)}
+html[data-theme="dark"] .rcTxt b{color:#FFB08C;text-shadow:none}
+html[data-theme="dark"] .rcTxt small{color:#C8B9DF}
+@keyframes rcIn{0%{opacity:0}8%,80%{opacity:1}100%{opacity:0}}
+@keyframes rcUnfurl{0%{transform:scaleX(.08) scaleY(.6) rotate(-8deg)}
+  18%{transform:scaleX(1.06) scaleY(1.02) rotate(1.5deg)}
+  26%{transform:scale(1) rotate(-1deg)}
+  34%,46%{transform:scale(1) rotate(1deg)}40%{transform:scale(1) rotate(-1deg)}
+  80%{transform:scale(1) rotate(0)}
+  100%{transform:translateY(30px) scale(.92) rotate(3deg)}}
+#pickScrim.calling .sheet{filter:blur(2px) brightness(.85);transition:filter .3s}
+@media (prefers-reduced-motion:reduce){#pickScrim .rollCall.go .rcBan{animation:none}}
+/* dice-mode toggle lives in the Dungeon header (map page) */
+#tab-map .cardHead .rollWith{margin-left:auto;font-family:'Baloo 2',Nunito,sans-serif;font-weight:700;font-size:12px}
+.modeSw.dgDice button{height:26px;padding:0 9px;font-size:12px}
+/* modern push switch for In-app / My dice */
+.dSw{margin-left:auto;display:flex;align-items:center;gap:7px}
+.dLbl{background:none;border:0;padding:4px 0;font-family:'Baloo 2',Nunito,sans-serif;font-weight:700;font-size:13px;color:var(--faint);cursor:pointer;transition:color .2s}
+.dLbl[aria-pressed="true"]{color:var(--ink)}
+.dTrack{position:relative;width:46px;height:26px;flex:none;border:0;padding:0;border-radius:999px;cursor:pointer;
+  background:#CFC3AE;box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background .25s}
+.dTrack i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.dTrack[aria-checked="true"]{background:var(--plum,#7B4FB8)}
+.dTrack[aria-checked="true"] i{transform:translateX(20px)}
+.dTrack:focus-visible,.dLbl:focus-visible{outline:2px solid var(--plum,#7B4FB8);outline-offset:2px}
+html[data-theme="dark"] .dTrack{background:#5A4F80}
+html[data-theme="dark"] .dTrack[aria-checked="true"]{background:#B48CF0}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -2078,7 +2128,11 @@ body.inBattle .dock{visibility:visible}
 
   <div class="tab" id="tab-map" hidden>
   <section class="card dungeonCard" aria-labelledby="dgH">
-    <div class="cardHead"><h2 id="dgH">Dungeon</h2><span id="dgSub"></span></div>
+    <div class="cardHead"><h2 id="dgH">Dungeon</h2><span id="dgSub" hidden></span><div class="dSw" role="group" aria-label="How to roll dice">
+      <button class="dLbl" id="modeApp" aria-pressed="true" title="The app rolls the dice for you">In-app</button>
+      <button class="dTrack" id="diceSwitch" role="switch" aria-checked="false" aria-label="Roll my own physical dice"><i></i></button>
+      <button class="dLbl" id="modeReal" aria-pressed="false" title="Roll your own dice and enter the results">My dice</button>
+    </div></div>
     <div class="dgWrap">
     <div class="descent inline" id="dgMap" role="img"></div>
   <div class="areaRow side">
@@ -2203,7 +2257,7 @@ body.inBattle .dock{visibility:visible}
     </div>
     <div id="nrStep2" hidden>
       <h3>How will you roll the dice?</h3>
-      <p class="nrHint">You can change it later with the In-app / My dice switch in a fight.</p>
+      <p class="nrHint">You can change it any time with the In-app / My dice switch on the Map.</p>
       <div class="nrDice big" id="nrDice2" role="radiogroup" aria-label="How to roll dice">
         <button class="nrOpt" data-mode="app" role="radio"><b>🎲 In-app</b><small>The app rolls the dice for you.</small></button>
         <button class="nrOpt" data-mode="real" role="radio"><b>✋ My dice</b><small>Roll real dice, then tap the faces you got.</small></button>
@@ -2223,7 +2277,7 @@ body.inBattle .dock{visibility:visible}
       <div><b>You still need the Mini Rogue cards.</b><p>This app replaces the character card. Play the dungeon cards as usual.</p></div>
     </div>
     <ol class="steps">
-      <li><span class="hn">1</span><div><b>Pick a hero</b><p>Tap <em>New run</em>, pick a hero, then <em>In-app</em> or <em>My dice</em>.</p></div></li>
+      <li><span class="hn">1</span><div><b>Pick a hero</b><p>Tap <em>New run</em>, pick a hero, then <em>In-app</em> or <em>My dice</em> (switch any time on the Map).</p></div></li>
       <li><span class="hn">2</span><div><b>Play your room card</b><p>Use <em>Room roll</em> or <em>Gain a spell</em> on the Map. Update Gold, Food and HP on <em>Stats</em>.</p></div></li>
       <li><span class="hn">3</span><div><b>Fight monsters</b><p><em>Map → Fight monster</em> opens the battle (up to 2 per area). In a boss area, tap <em>Boss</em> when you reach it.</p></div></li>
       <li><span class="hn">4</span><div><b>Roll and hit</b><p>Tap your dice faces, then <em>Deal damage</em>.</p></div></li>
@@ -2297,10 +2351,7 @@ body.inBattle .dock{visibility:visible}
   </div>
   <div class="bScroll">
   <section class="card" aria-labelledby="diceH">
-    <div class="cardHead"><h2 id="diceH">Combat</h2><span id="diceHint" hidden></span><span class="rollWith" aria-hidden="true">Roll</span><div class="modeSw mini" role="group" aria-label="How to roll dice">
-      <button id="modeApp" aria-pressed="true" aria-label="Roll in the app" title="The app rolls the dice for you"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>In-app</button>
-      <button id="modeReal" aria-pressed="false" aria-label="Roll my own physical dice" title="Roll your own dice and enter the results"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg>My dice</button>
-    </div></div>
+    <div class="cardHead"><h2 id="diceH">Combat</h2><span id="diceHint" hidden></span></div>
 
     <div class="foe" id="foeBox"></div>
     <div class="diceWrap">
@@ -2336,6 +2387,7 @@ body.inBattle .dock{visibility:visible}
 <div class="travel" id="travel" role="status" aria-live="polite"></div>
 <div class="rankUp" id="rankUp" role="alertdialog" aria-modal="true" aria-label="Rank up"></div>
 <div class="scrim" id="pickScrim">
+  <div class="rollCall" id="rollCall" aria-live="assertive"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pickH">
     <h3 id="pickH">Enter your roll</h3>
     <p id="pickP">Roll your real dice, then tap the faces you got.</p>
@@ -2365,7 +2417,7 @@ body.inBattle .dock{visibility:visible}
 
 <script>
 const ICO={hp: `<path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/><path d="M7.6 8.6a2.4 2.4 0 0 1 2.2-1.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`, armor: `<path fill-rule="evenodd" d="M12 2.4l8.2 3.3v5.7c0 5.1-3.5 9-8.2 10.9-4.7-1.9-8.2-5.8-8.2-10.9V5.7zM12 5.3v14.3c3.3-1.7 5.4-4.6 5.4-8.2V7.5z"/>`, food: `<ellipse cx="15.2" cy="8.8" rx="6.2" ry="5.2" transform="rotate(-45 15.2 8.8)"/><path d="M11 13l-4.8 4.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="4.4" cy="17" r="2"/><circle cx="7" cy="19.6" r="2"/>`, gold: `<path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>`, xp: `<path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`};
-const APP_VERSION='1.53.0'; // bump on every code change (keep sw.js VERSION in step)
+const APP_VERSION='1.58.0'; // bump on every code change (keep sw.js VERSION in step)
 const TILES = [
   {key:'food', name:'Food', min:0, max:8, start:6, color:'#5BBF6A', icon:ICO.food},
   {key:'armor', name:'Armor', min:0, max:5, start:3, color:'#5B9BF8', icon:ICO.armor},
@@ -2533,7 +2585,7 @@ function render(){
   $('sHp').textContent=state.hp; $('sAr').textContent=state.armor; $('sFd').textContent=state.food; $('sGd').textContent=state.gold;
   $('sXp').textContent=(NEED[rankOf()-1]!==undefined? state.xp+'/'+NEED[rankOf()-1] : 'Max');
   document.querySelector('.st.hp').classList.toggle('low', state.hp>0 && state.hp<=4);
-  $('modeApp').setAttribute('aria-pressed',String(!realDice())); $('modeReal').setAttribute('aria-pressed',String(realDice()));
+  $('modeApp').setAttribute('aria-pressed',String(!realDice())); $('modeReal').setAttribute('aria-pressed',String(realDice())); $('diceSwitch').setAttribute('aria-checked',String(realDice()));
   $('roll1').style.display=realDice()?'none':''; document.querySelector('.diceBtns').classList.toggle('solo',realDice());
   { const d=DIFFS[state.difficulty]?state.difficulty:'normal'; const c=$('crest'); if(c.dataset.d!==d){ c.innerHTML=AVATARS[d].svg; c.dataset.d=d; c.className='crest '+d; c.setAttribute('aria-label',AVATARS[d].title+' avatar'); } }
   $('areaNum').textContent=state.area||1;
@@ -2751,7 +2803,7 @@ function renderMapTab(){
     $('msSub').textContent = full ? 'Slots full · drop one on Stats' : state.spells.length+' / '+MAX_SPELLS+' held';
      }
   const A=state.area||1, L=lvl();
-  $('dgSub').textContent=`Area ${A}/${MAX_AREA}`;
+  
   $('dgMap').innerHTML=buildDescent(A,true);
   $('dgMap').setAttribute('aria-label',`Dungeon map: you are in area ${A} of ${MAX_AREA}, level ${L}.`);
   const why=moveBlock();
@@ -3235,11 +3287,18 @@ function getDice(n,title,note,opts){
     $('pickH').textContent=title; $('pickP').textContent=note||'Roll your real dice, then tap the face each one shows.';
     renderPick();
     $('pickScrim').classList.add('show');
+    rollCall(`Roll ${n>1?'your '+n+' dice':'your die'} now!`,n>1?'…then tap each face below':'…then tap its face below',Math.min(n,6));
     setTimeout(()=>{ const f=$('pickRows').querySelector('.faceBtn'); f&&f.focus(); },50);
   });
 }
-let pickChains=[], pickBonus=false;
-function closePick(vals){ $('pickScrim').classList.remove('show'); const r=pickResolve; pickResolve=null; r&&r(vals); }
+let pickChains=[], pickBonus=false, rollCallT=0;
+function rollCall(txt,sub,face){ const el=$('rollCall'), sc=$('pickScrim');
+  const pips=[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS[face||6].includes(i)?' style="visibility:visible"':''}></i>`).join('');
+  el.innerHTML=`<div class="rcBan"><i class="rcTail l"></i><i class="rcTail r"></i><div class="rcPaper"><span class="rcSeal"><span class="rcDie">${pips}</span></span><div class="rcTxt"><b>${txt}</b>${sub?`<small>${sub}</small>`:''}</div></div></div>`;
+  el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+  sc.classList.add('calling'); sfx('dice'); clearTimeout(rollCallT);
+  rollCallT=setTimeout(()=>{ el.classList.remove('go'); sc.classList.remove('calling'); },2100); }
+function closePick(vals){ clearTimeout(rollCallT); $('rollCall').classList.remove('go'); $('pickScrim').classList.remove('show','calling'); const r=pickResolve; pickResolve=null; r&&r(vals); }
 function renderPick(){
   const rows=$('pickRows'), n=pickVals.length; rows.innerHTML='';
   const faces=(k,j,cur,lbl)=>`<div class="faces6">`+[1,2,3,4,5,6].map(v=>`<button class="faceBtn f${v}" data-k="${k}" data-j="${j}" data-v="${v}" aria-pressed="${cur===v}" aria-label="${lbl} shows ${v}">${[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS[v].includes(i)?' style="visibility:visible"':''}></i>`).join('')}</button>`).join('')+`</div>`;
@@ -3260,14 +3319,17 @@ function renderPick(){
 }
 $('pickRows').addEventListener('click',e=>{ const b=e.target.closest('.faceBtn'); if(!b) return;
   const k=Number(b.dataset.k), j=Number(b.dataset.j||0), v=Number(b.dataset.v);
+  const was = j===0 ? pickVals[k] : (pickChains[k][j]||0);
   if(j===0){ pickVals[k]=v; pickChains[k]=[v]; }
   else { const ch=pickChains[k]; ch.length=j; ch[j]=v; }
-  renderPick(); });
+  renderPick();
+  if(pickBonus && v===6 && was!==6) rollCall('A six! Roll a bonus!','optional · but a 1 misses',6); });
 $('pickOk').onclick=()=>{ if(!pickVals.every(v=>v)) return; closePick(pickBonus? pickChains.map((c,k)=>{ const out=[pickVals[k]]; for(let j=1;j<c.length;j++){ if(!c[j]) break; out.push(c[j]); } return out; }) : pickVals.slice()); };
 $('pickCancel').onclick=()=>closePick(null);
 $('pickScrim').addEventListener('click',e=>{ if(e.target===$('pickScrim')) closePick(null); });
 $('modeApp').onclick=()=>setDiceMode('app');
 $('modeReal').onclick=()=>setDiceMode('real');
+$('diceSwitch').onclick=()=>setDiceMode(realDice()?'app':'real');
 function dieHTML(v,cls){ let h=''; for(let i=0;i<9;i++) h+=`<i${PIPS[v].includes(i)?' style="visibility:visible"':''}></i>`; return `<span class="die ${cls||''}" role="img" aria-label="Rolled ${v}">${h}</span>`; }
 function dieEl(v){ const d=document.createElement('div'); d.className='die roll'; d.setAttribute('role','img'); d.setAttribute('aria-label','Rolled '+v);
   for(let i=0;i<9;i++){ const p=document.createElement('i'); if(PIPS[v].includes(i)) p.style.visibility='visible'; d.appendChild(p); } return d; }

@@ -22,10 +22,10 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 
 ## How to play
 
-1. **Pick a hero:** tap New run (bottom right), pick a hero, then choose In-app or My dice. You start on the Map.
-2. **Play your room card:** use Room roll or Gain a spell on the Map (one spell and one monster fight per area). Update Gold, Food and HP on Stats.
+1. **Pick a hero:** tap New run (bottom of the screen), pick a hero, then choose In-app or My dice. You start on the Map. You can flip between the two any time with the **In-app / My dice** switch at the top of the Dungeon map.
+2. **Play your room card:** use Room roll or Gain a spell on the Map. Update Gold, Food and HP on Stats.
 3. **Fight monsters:** Map → Fight monster opens the battle screen (up to 2 monsters per area). In a boss area, play your room cards first, then tap **Boss**. Cast spells in battle.
-4. **Roll and hit:** tap your dice faces, then Deal damage.
+4. **Roll and hit:** one roll per attack. With My dice, a banner reminds you to roll your real dice (and to roll a bonus die after a 6); tap the faces you got, then Deal damage.
 5. **Move on:** Map → Next area (uses 1 Food). Beating a boss moves you on automatically.
 6. **Oops?** Tap Undo.
 
@@ -33,7 +33,7 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 
 - **Hero picker:** Knight (Casual), Adventurer (Normal), Rogue (Hard) or Doomed (Impossible), each with its own starting stats.
 - **Combat:** monster and boss fights. You roll one attack die per rank; a 1 misses, a 6 offers an optional bonus die, and any die can be rerolled for 2 HP or 1 XP.
-- **Dice modes:** **My dice** (the default) lets you roll your physical dice and tap in the results; **In-app** rolls them for you.
+- **Dice modes:** **My dice** lets you roll your physical dice and tap in the results, with a parchment banner reminding you to roll; **In-app** rolls 3D dice for you. You choose at the start of every run and can switch any time with the push switch on the Map.
 - **Spells:** Fire, Ice, Poison and Heal. You can hold up to 2 (duplicates allowed), and cast or drop them.
 - **Ranks:** XP resets after each rank-up (6, 12 and 18 XP). Losing XP at 0 drops a rank, and extra XP at Rank IV heals HP.
 - **Dungeon:** a Map page with all 14 areas over 5 named levels (Black Sewers to the Sunken Keep of Og) and a named boss at the end of each level. Beating a boss earns XP and Gold, then a Treasure roll: on a 5 or 6 you roll again for an item. Monsters and bosses use their card names, from Undead Soldier to Og's Remains. **Next area** uses 1 Food (or costs 2 HP if you're starving), and a **Pit** drops you to the area directly below on the next level. Like the board game, you can't leave a fight, and you must beat each boss to move on.
@@ -71,7 +71,8 @@ index.html              the app (HTML, CSS and JavaScript in one file)
 manifest.webmanifest    makes the app installable
 sw.js                   service worker for offline play
 icons/                  app icons
-docs/preview.png        screenshot used in this README
+docs/preview.png        screenshot used in this README (day theme)
+docs/preview-dark.png   screenshot used in this README (night theme)
 docs/fight.gif          animated monster fight used in this README
 LICENSE.md              license terms (free for non-commercial use)
 ```
