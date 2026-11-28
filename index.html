@@ -1745,6 +1745,61 @@ html[data-theme="dark"] .rpBox{background:var(--tex),#2E2646}
 .rpHost .die,.rpHost .cf{box-shadow:0 6px 0 #D8C29A,0 14px 22px -6px rgba(0,0,0,.45)!important}
 .appVer{margin:0 0 10px!important;text-align:center;font-size:11.5px!important;color:var(--sub);letter-spacing:.04em}
 body.diceRolling #faces,body.diceRolling #totalBox,body.diceRolling #rrDie{opacity:0}
+
+/* map: fight row with optional boss button, slain counter */
+.fightRow{display:flex;gap:8px;align-items:stretch}
+.fightRow .fightBtn{flex:1;min-width:0}
+.fightBtn .slainStamp{display:none!important}
+.fightBtn.done > *{opacity:.55}
+.fightBtn.done .slainCount{opacity:1}
+.slainCount{position:absolute;top:-8px;right:10px;z-index:3;padding:1px 8px;border:2px solid #C0392B;border-radius:8px 6px 7px 6px;transform:rotate(-6deg);
+  background:#FFF8EC;color:#C0392B;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+html[data-theme="dark"] .slainCount{background:#2B2140;color:#FF7A6B;border-color:#FF7A6B}
+.fightBtn.withBoss .fbTxt small{display:none}
+.fightBtn.withBoss{grid-template-columns:36px 1fr!important;padding-right:8px!important}
+.fightBtn.withBoss > svg{display:none}
+.fightBtn.withBoss .fbPic{width:36px!important;height:36px!important}
+.fightBtn.withBoss .fbTxt b{font-size:16px!important}
+.bossBtn{position:relative;isolation:isolate;flex:1;min-width:0;display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;padding:4px 8px 4px 6px;border:0;background:transparent;color:#fff;text-align:left;cursor:pointer}
+.bossBtn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px 12px 15px 13px;background:var(--tex),#7A1F2B;filter:url(#cutA) drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.bossBtn .bbPic{width:36px;height:36px;border-radius:10px;overflow:hidden;background:#fff;animation:wiggle 1.6s ease-in-out infinite}
+.bossBtn .bbPic svg{width:100%;height:100%;display:block}
+.bossBtn .bbTxt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.bossBtn .bbTxt b{font-family:'Baloo 2',Nunito,sans-serif;font-size:16px;letter-spacing:.06em}
+.bossBtn .bbTxt small{font-size:10.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bossBtn:active{transform:translateY(2px)}
+/* map: level names */
+.dgWrap .descent.inline .lvRow{grid-template-columns:1fr!important;row-gap:1px;padding:3px 8px 4px!important}
+.dgWrap .descent.inline .lvRow .lv{display:flex;align-items:baseline;gap:5px;font-size:10.5px!important;line-height:1.1;white-space:nowrap}
+.dgWrap .descent.inline .lvRow .lv b{font-family:'Baloo 2',Nunito,sans-serif;font-size:11px;opacity:.85}
+.dgWrap .descent.inline .lvRow .lv span{font-weight:700;letter-spacing:.02em}
+.tBoss{flex-direction:column}
+.tBoss b{font-size:30px!important;letter-spacing:.12em}
+.tBoss span{font-size:13px;opacity:.9}
+
+.fightBtn.done .fbTxt{visibility:visible!important}
+.dgWrap .descent.inline .node .tok{top:auto!important;bottom:-9px!important;right:-11px!important;width:22px!important;height:22px!important;z-index:3}
+
+#tab-map .rrText p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-map .roomRoll{padding-top:6px!important;padding-bottom:6px!important}
+@media (max-height:780px){
+  .dgWrap .descent.inline .lvRow{padding:2px 8px 3px!important}
+  .dgWrap .descent.inline .node{width:24px!important;height:24px!important;font-size:11px!important}
+  .dgWrap .descent.inline{gap:3px!important}
+  #tab-map .rrText p{display:none}
+  #tab-map .mapSpells .cardHead h2{font-size:15px}
+  #tab-map .msBtn{height:30px!important}
+  main > .tab{padding-top:12px!important;padding-bottom:14px!important;gap:6px!important}
+}
+@media (max-height:700px){
+  #tab-map .dungeonCard .cardHead{display:none}
+  .dgWrap .descent.inline .lvRow .lv{font-size:9.5px!important}
+  .dgWrap .descent.inline .node{width:22px!important;height:22px!important}
+  #tab-map .fbPic,.bossBtn .bbPic{width:32px!important;height:32px!important}
+}
+.bossBtn[hidden],.slainCount[hidden]{display:none!important}
+.foeName{line-height:1.1;font-size:15px!important}
+.foeName small{white-space:nowrap}
 /* ===================== BATTLE SCREEN ===================== */
 .scrim{z-index:23}
 .battle{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;background:
@@ -1890,14 +1945,17 @@ body.inBattle .dock{visibility:visible}
   <section class="card roomRoll" aria-labelledby="rrH2">
     <div class="rrRow">
       <div class="rrDie" id="rrDie" aria-hidden="true"><span class="ghostDie"></span></div>
-      <div class="rrText"><h2 id="rrH2">Room roll</h2><p>Traps, treasure, events, merchant.</p><b id="rrOut" aria-live="polite"></b></div>
+      <div class="rrText"><h2 id="rrH2">Room roll</h2><p>Trap, treasure, event, merchant</p><b id="rrOut" aria-live="polite"></b></div>
       <button class="chip primary rrBtn" id="roomRoll">Roll 1d6</button>
     </div>
   </section>
+  <div class="fightRow">
   <button class="fightBtn" id="mapFight2">
-    <span class="fbPic" aria-hidden="true" id="fbPic"></span><span class="slainStamp" aria-hidden="true">SLAIN</span><span class="fbTxt"><b id="fbLabel">Fight monster</b><small id="fbSub"></small></span>
+    <span class="fbPic" aria-hidden="true" id="fbPic"></span><span class="slainCount" id="slainCount" hidden></span><span class="fbTxt"><b id="fbLabel">Fight monster</b><small id="fbSub"></small></span>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>
   </button>
+  <button class="bossBtn" id="mapBoss" hidden><span class="bbPic" aria-hidden="true" id="bossPic"></span><span class="bbTxt"><b>Boss</b><small id="bossName"></small><small id="bossSub"></small></span></button>
+  </div>
   <section class="card mapSpells" aria-labelledby="msH">
     <div class="cardHead"><h2 id="msH">Gain a spell</h2><span id="msSub"></span></div>
     <div class="msRow" id="mapSpells"></div>
@@ -2015,7 +2073,7 @@ body.inBattle .dock{visibility:visible}
     <ol class="steps">
       <li><span class="hn">1</span><div><b>Pick a hero</b><p>Tap <em>New run</em>, pick a hero, then <em>In-app</em> or <em>My dice</em>.</p></div></li>
       <li><span class="hn">2</span><div><b>Play your room card</b><p>Use <em>Room roll</em> or <em>Gain a spell</em> on the Map. Update Gold, Food and HP on <em>Stats</em>.</p></div></li>
-      <li><span class="hn">3</span><div><b>Fight monsters</b><p><em>Map → Fight monster</em> opens the battle. Bosses start on their own.</p></div></li>
+      <li><span class="hn">3</span><div><b>Fight monsters</b><p><em>Map → Fight monster</em> opens the battle (up to 2 per area). In a boss area, tap <em>Boss</em> when you reach it.</p></div></li>
       <li><span class="hn">4</span><div><b>Roll and hit</b><p>Tap your dice faces, then <em>Deal damage</em>.</p></div></li>
       <li><span class="hn">5</span><div><b>Move on</b><p><em>Map → Next area</em> (uses 1 Food).</p></div></li>
       <li><span class="hn">6</span><div><b>Oops?</b><p>Tap <em>Undo</em>.</p></div></li>
@@ -2141,7 +2199,7 @@ body.inBattle .dock{visibility:visible}
 
 <script>
 const ICO={hp: `<path d="M12 21.2s-8.6-5.3-8.6-11.6A5 5 0 0 1 12 6.4a5 5 0 0 1 8.6 3.2c0 6.3-8.6 11.6-8.6 11.6z"/><path d="M7.6 8.6a2.4 2.4 0 0 1 2.2-1.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`, armor: `<path fill-rule="evenodd" d="M12 2.4l8.2 3.3v5.7c0 5.1-3.5 9-8.2 10.9-4.7-1.9-8.2-5.8-8.2-10.9V5.7zM12 5.3v14.3c3.3-1.7 5.4-4.6 5.4-8.2V7.5z"/>`, food: `<ellipse cx="15.2" cy="8.8" rx="6.2" ry="5.2" transform="rotate(-45 15.2 8.8)"/><path d="M11 13l-4.8 4.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="4.4" cy="17" r="2"/><circle cx="7" cy="19.6" r="2"/>`, gold: `<path d="M2.9 13.8h7.6l2 7.6H.9z"/><path d="M13.5 13.8h7.6l2 7.6H11.5z"/><path d="M8.2 5.2h7.6l2 7.6H6.2z"/><path d="M9.1 7.2h5.8M3.8 15.8h5.8M14.4 15.8h5.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/><path d="M20.2 1.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>`, xp: `<path d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3L2.9 9.3l6.3-.9z"/><path d="M12 7.6v5.2M9.6 10.2h4.8" stroke="#fff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>`};
-const APP_VERSION='1.36.0'; // bump on every code change (keep sw.js VERSION in step)
+const APP_VERSION='1.37.0'; // bump on every code change (keep sw.js VERSION in step)
 const TILES = [
   {key:'food', name:'Food', min:0, max:8, start:6, color:'#5BBF6A', icon:ICO.food},
   {key:'armor', name:'Armor', min:0, max:5, start:3, color:'#5B9BF8', icon:ICO.armor},
@@ -2444,7 +2502,7 @@ function runTravel(from,to,note,bad,kind){
     h+='</div></div>'; first=last+1;
   });
   h+=`<div class="tHero" id="tHero">${AVATARS[d].svg}</div></div>`;
-  el.innerHTML=`<div class="tVignette"></div>${h}<div class="tCap" id="tCap"><div class="tKick">${kind==='pit'?'FELL INTO A PIT':kind==='stay'?'A PIT, BUT NO WAY DOWN':'ONWARD'}</div><div class="tTitle">Area ${to}</div><div class="tSub">Level ${L}${L!==levelOfArea(from)?' · new level!':''}</div><div class="tNote${bad?' bad':''}">${note}</div>${boss?`<div class="tBoss">${SKULL}<b>A boss blocks the way!</b></div>`:''}</div>`;
+  el.innerHTML=`<div class="tVignette"></div>${h}<div class="tCap" id="tCap"><div class="tKick">${kind==='pit'?'FELL INTO A PIT':kind==='stay'?'A PIT, BUT NO WAY DOWN':(boss&&!bossBeaten(L))?'BOSS AREA':'ONWARD'}</div><div class="tTitle">Area ${to}</div><div class="tSub">Level ${L} · ${LEVEL_NAMES[L-1]}${L!==levelOfArea(from)?' · new level!':''}</div><div class="tNote${bad?' bad':''}">${note}</div>${boss&&!bossBeaten(L)?`<div class="tBoss">${SKULL}<b>BOSS!</b><span>${BOSS_NAMES[L-1]} lurks in this area</span></div>`:''}</div>`;
   el.classList.add('show');
   const world=$('tWorld'), stage=el;
   const W=stage.clientWidth, H=stage.clientHeight;
@@ -2477,9 +2535,7 @@ function runTravel(from,to,note,bad,kind){
 function closeTravel(){ const el=$('travel'); if(!el.classList.contains('show')) return; el.classList.add('out'); setTimeout(()=>{ el.classList.remove('show','out'); el.innerHTML=''; },300); }
 
 // arriving in a boss area starts the boss fight; its encounter scene plays right after the travel scene
-function autoBoss(){
-  if(state.hp>0 && isBossArea() && !state.enemy){ if(typeof showTab==='function' && curTab!=='map') showTab('map',true); startFight('boss'); }
-}
+function autoBoss(){ /* bosses are started by the player with the Boss button */ }
 
 // ---- movement rules ----
 function bossBeaten(L){ return Array.isArray(state.bossDown) && state.bossDown.includes(L); }
@@ -2494,7 +2550,7 @@ function buildDescent(A, compact){
   let h='', first=1; const L=levelOfArea(A);
   LEVEL_LAST.forEach((last,i)=>{
     if(i && !compact) h+=`<div class="stairs" aria-hidden="true">DESCEND</div>`;
-    h+=`<div class="lvRow${i+1===L?' here':''}" data-d="${i+1}"><div class="lv">Level ${i+1}</div><div class="nodes">`;
+    h+=`<div class="lvRow${i+1===L?' here':''}" data-d="${i+1}"><div class="lv">${compact?`<b>${i+1}</b><span>${LEVEL_NAMES[i]}</span>`:`Level ${i+1}`}</div><div class="nodes">`;
     for(let a=first;a<=last;a++){
       const cls=['node']; if(a<A) cls.push('done'); if(a===A) cls.push('cur'); if(a===last) cls.push('boss');
       if(a===last && bossBeaten(i+1)) cls.push('beaten');
@@ -2505,27 +2561,31 @@ function buildDescent(A, compact){
   });
   return h;
 }
-function areaFlags(){ const A=state.area||1; if(!state.enc||state.enc.a!==A) state.enc={a:A,fought:false,spell:false}; return state.enc; }
+function areaFlags(){ const A=state.area||1; if(!state.enc||state.enc.a!==A) state.enc={a:A,fights:0,kills:0}; if(state.enc.fights==null){ state.enc.fights=state.enc.fought?1:0; state.enc.kills=state.enc.fought?1:0; } return state.enc; }
 function fightBtnMode(){
   if(state.hp===0||state.won) return 'none';
   if(state.enemy) return 'back';
-  if(isBossArea() && !bossBeaten(lvl())) return 'boss';
-  if(areaFlags().fought) return 'done';
+  if(areaFlags().fights>=MAX_FIGHTS) return 'done';
   return 'monster';
 }
 function renderMapTab(){
   const fm=fightBtnMode(), fb=$('mapFight2');
-  fb.disabled = fm==='none'||fm==='done'; if(fm==='done') fb.setAttribute('aria-label','Monster slain in this area'); else fb.removeAttribute('aria-label'); fb.className='fightBtn '+fm;
-  $('fbPic').innerHTML = (fm==='boss'||(fm==='back'&&state.enemy&&state.enemy.type==='boss')) ? BOSS_SVG : MONSTER_SVG;
-  $('fbLabel').textContent = fm==='done' ? 'Monster defeated' : fm==='boss' ? 'Fight the boss' : fm==='back' ? 'Back to the fight' : 'Fight monster';
-  $('fbSub').textContent = fm==='done' ? 'Done for this area' : fm==='boss' ? `HP ${BOSS_HP[lvl()-1]} · hits ${BOSS_DMG[lvl()-1]}` : fm==='back' ? `${state.enemy.name} · ${state.enemy.hp}/${state.enemy.max} HP` : fm==='none' ? '' : `HP ${state.area||1} + 1d6 · hits ${MON_DMG[lvl()-1]}`;
+  fb.disabled = fm==='none'||fm==='done'; fb.className='fightBtn '+fm;
+  const L0=lvl(), f0=areaFlags();
+  $('fbPic').innerHTML = (fm==='back'&&state.enemy&&state.enemy.type==='boss') ? BOSS_SVG : MONSTER_SVG;
+  $('fbLabel').textContent = fm==='done' ? 'Monsters done' : fm==='back' ? 'Back to the fight' : 'Fight monster';
+  $('fbSub').textContent = fm==='done' ? `${MAX_FIGHTS} fights in this area` : fm==='back' ? `${state.enemy.name} · ${state.enemy.hp}/${state.enemy.max} HP` : fm==='none' ? '' : `${MON_NAMES[L0-1]} · hits ${MON_DMG[L0-1]}`;
+  $('slainCount').textContent = f0.kills ? 'Slain ×'+f0.kills : ''; $('slainCount').hidden = !f0.kills || fm==='back';
+  { const bb=$('mapBoss'), show = isBossArea() && !bossBeaten(L0) && state.hp>0 && !state.won && !state.enemy;
+    bb.hidden=!show; fb.classList.toggle('withBoss',show);
+    if(show){ $('bossName').textContent=BOSS_NAMES[L0-1]; $('bossSub').textContent=`HP ${BOSS_HP[L0-1]} · hits ${BOSS_DMG[L0-1]}`; } }
   { const f=areaFlags(), full=state.spells.length>=MAX_SPELLS, ms=$('mapSpells');
-    const lock = f.spell || full || state.hp===0 || !!state.won;
+    const lock = full || state.hp===0 || !!state.won;
     ms.innerHTML=Object.keys(SPELLS).map(k=>`<button class="msBtn" data-mspell="${k}" style="--sc:${SPELLS[k].color}" ${lock?'disabled':''} aria-label="Gain ${SPELLS[k].name}">${svgI(k,20).replace(/stroke="#[0-9A-Fa-f]+"/,'stroke="#fff"')}<span>${SPELLS[k].name}</span></button>`).join('');
-    $('msSub').textContent = f.spell ? 'Taken this area' : full ? 'Slots full · drop one on Stats' : state.spells.length+' / '+MAX_SPELLS+' held';
-    $('mapSpells').closest('.card').classList.toggle('used', !!f.spell); }
+    $('msSub').textContent = full ? 'Slots full · drop one on Stats' : state.spells.length+' / '+MAX_SPELLS+' held';
+     }
   const A=state.area||1, L=lvl();
-  $('dgSub').textContent=`Level ${L} · Area ${A}/${MAX_AREA}`;
+  $('dgSub').textContent=`Area ${A}/${MAX_AREA}`;
   $('dgMap').innerHTML=buildDescent(A,true);
   $('dgMap').setAttribute('aria-label',`Dungeon map: you are in area ${A} of ${MAX_AREA}, level ${L}.`);
   const why=moveBlock();
@@ -2593,6 +2653,10 @@ function loseXp(reason){
 const canLoseXp=()=>state.xp>0||rankOf()>1;
 // ---- enemies (generic Monster / Boss), stats by dungeon level 1–5 ----
 const MON_DMG=[2,4,6,8,10], MON_XP=[1,1,2,2,3];
+const LEVEL_NAMES=['Black Sewers','Poisonous Dungeon','Undead Catacombs','Flaming Underworld','Sunken Keep of Og'];
+const MON_NAMES=['Undead Soldier','Skeleton','Undead Knight','Serpent Knight',"Og's Sanctum Guard"];
+const BOSS_NAMES=['Undead Giant','Skeleton Lord','Undead Lord','Serpent Demon',"Og's Remains"];
+const MAX_FIGHTS=2;
 const BOSS_HP=[10,15,20,25,30], BOSS_DMG=[3,5,7,9,12], BOSS_GOLD=[2,2,3,3,0], BOSS_XP=[2,3,4,5,0];
 // areas 1–14 grouped into levels: 1–2, 3–4, 5–7, 8–10, 11–14 (boss in the last area of each)
 const LEVEL_LAST=[2,4,7,10,14], MAX_AREA=14;
@@ -2612,12 +2676,12 @@ async function startFight(type){
   snapshot();
   clearDice();
   const L=lvl();
-  if(type==='monster'){ areaFlags().fought=true; const hp=(state.area||1)+r;
-    state.enemy={type,name:'Monster',hp,max:hp,base:(state.area||1),roll:r,dmg:MON_DMG[L-1],xp:MON_XP[L-1],gold:0,frozen:false,poisoned:false};
-    addLog(`Monster appears · HP ${hp} (area ${state.area} + rolled ${r}) · hits for ${MON_DMG[L-1]}`);
+  if(type==='monster'){ areaFlags().fights++; const hp=(state.area||1)+r;
+    state.enemy={type,name:MON_NAMES[L-1],hp,max:hp,base:(state.area||1),roll:r,dmg:MON_DMG[L-1],xp:MON_XP[L-1],gold:0,frozen:false,poisoned:false};
+    addLog(`${MON_NAMES[L-1]} appears · HP ${hp} (area ${state.area} + rolled ${r}) · hits for ${MON_DMG[L-1]}`);
   } else {
-    state.enemy={type,name:'Boss',hp:BOSS_HP[L-1],max:BOSS_HP[L-1],dmg:BOSS_DMG[L-1],xp:BOSS_XP[L-1],gold:BOSS_GOLD[L-1],frozen:false,poisoned:false};
-    addLog(`Boss appears · HP ${BOSS_HP[L-1]} · hits for ${BOSS_DMG[L-1]}`);
+    state.enemy={type,name:BOSS_NAMES[L-1],hp:BOSS_HP[L-1],max:BOSS_HP[L-1],dmg:BOSS_DMG[L-1],xp:BOSS_XP[L-1],gold:BOSS_GOLD[L-1],frozen:false,poisoned:false};
+    addLog(`Boss ${BOSS_NAMES[L-1]} appears · HP ${BOSS_HP[L-1]} · hits for ${BOSS_DMG[L-1]}`);
   }
   $('fightLine').textContent='Roll Attack, then deal the damage.';
   save(); render();
@@ -2629,7 +2693,7 @@ function checkVictory(){
   const e=state.enemy; if(!e||e.hp>0) return false;
   state.enemy=null; clearDice();
   if(curTab!=='map') showTab('map',true);
-  if(e.type==='boss'){ state.bossDown=(state.bossDown||[]).concat([lvl()]); }
+  if(e.type==='boss'){ state.bossDown=(state.bossDown||[]).concat([lvl()]); } else { areaFlags().kills++; }
   if(e.type==='boss' && lvl()===5){ state.won=true; addLog('Final boss defeated — dungeon cleared!'); victoryFx(true,e); return true; }
   if(e.gold) state.gold=Math.min(DEFS.gold.max,state.gold+e.gold);
   gainXp(e.xp);
@@ -2689,7 +2753,7 @@ function encounterFx(e){
       <div class="title">${boss?'BOSS BATTLE':'A MONSTER APPEARS'}</div>
       <div class="vs"><div class="l"><div class="portrait">${AVATARS[d].svg}</div><div class="nm">HERO</div></div>
         <div class="vsTxt">VS</div>
-        <div class="r${boss?' boss':''}"><div class="portrait">${boss?BOSS_SVG:MONSTER_SVG}</div><div class="nm">${boss?'BOSS':'MONSTER'}</div></div></div>
+        <div class="r${boss?' boss':''}"><div class="portrait">${boss?BOSS_SVG:MONSTER_SVG}</div><div class="nm">${(e.name&&e.name!=='Monster'&&e.name!=='Boss')?e.name:(boss?'BOSS':'MONSTER')}</div></div></div>
       ${(!boss && e.roll)?`<div class="hpCalc" aria-label="HP = area ${e.base} plus roll ${e.roll} = ${e.max}"><span class="hcBox"><small>AREA</small><b>${e.base}</b></span><span class="hcOp">+</span>${dieHTML(e.roll,'hcDie')}<span class="hcOp">=</span><span class="hcBox hcHp"><small>HP</small><b>${e.max}</b></span></div>`:''}
       <div class="statRow">${(!boss && e.roll)?'':`<span>HP ${e.max}</span>`}<span>Hits ${e.dmg}</span><span>+${e.xp} XP${e.gold?' +'+e.gold+' G':''}</span></div></div>`,2400,true);
     try{ navigator.vibrate && navigator.vibrate(boss?[200,80,200]:[90]); }catch(err){}
@@ -2799,7 +2863,7 @@ function renderFoe(){
     <button class="chip toMap" data-goto="map">Back to the Map →</button>`;
   } else {
     const pct=e.hp/e.max*100;
-    box.innerHTML=`<div class="foeCard${e.type==='boss'?' boss':''}"><div class="foePic">${e.type==='boss'?BOSS_SVG:MONSTER_SVG}</div><div class="foeInfo"><div class="foeTop"><div class="foeName">${e.type==='boss'?'Boss':'Monster'} <small>Lv ${L}</small></div><button class="infoBtn" data-info="1" aria-label="Show enemy damage table"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></button></div><div class="foeHpRow"><span class="hpI"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>${e.hp}</b><small>/ ${e.max}</small>${e.roll?`<span class="hpFrom">area ${e.base} + ${dieHTML(e.roll,'miniDie')}</span>`:''}</div><div class="foeBar" aria-hidden="true"><div style="width:${pct}%"></div></div><div class="foeIcons"><span class="fi atk" title="Damage you take after armor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>${Math.max(0,e.dmg-state.armor)}</span><span class="fi rw" title="Reward"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>+${e.xp}</span>${e.gold?`<span class="fi gd" title="Gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>+${e.gold}</span>`:''}${e.frozen?`<span class="fi ice" title="Frozen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg></span>`:''}${e.poisoned?`<span class="fi poison" title="Poisoned +5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>+5</span>`:''}</div></div></div>`;
+    box.innerHTML=`<div class="foeCard${e.type==='boss'?' boss':''}"><div class="foePic">${e.type==='boss'?BOSS_SVG:MONSTER_SVG}</div><div class="foeInfo"><div class="foeTop"><div class="foeName">${e.name||(e.type==='boss'?'Boss':'Monster')} <small>Lv ${L}</small></div><button class="infoBtn" data-info="1" aria-label="Show enemy damage table"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></button></div><div class="foeHpRow"><span class="hpI"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b>${e.hp}</b><small>/ ${e.max}</small>${e.roll?`<span class="hpFrom">area ${e.base} + ${dieHTML(e.roll,'miniDie')}</span>`:''}</div><div class="foeBar" aria-hidden="true"><div style="width:${pct}%"></div></div><div class="foeIcons"><span class="fi atk" title="Damage you take after armor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4"/></svg>${Math.max(0,e.dmg-state.armor)}</span><span class="fi rw" title="Reward"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>+${e.xp}</span>${e.gold?`<span class="fi gd" title="Gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>+${e.gold}</span>`:''}${e.frozen?`<span class="fi ice" title="Frozen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg></span>`:''}${e.poisoned?`<span class="fi poison" title="Poisoned +5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>+5</span>`:''}</div></div></div>`;
 
   }
   const deal=$('dealBtn');
@@ -2837,9 +2901,11 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-stat]'); 
 $('castOk').onclick=()=>$('castPop').classList.remove('show');
 $('castPop').addEventListener('click',e=>{ if(e.target===$('castPop')) $('castPop').classList.remove('show'); });
 $('nextArea').onclick=nextArea;
+$('bossPic').innerHTML=BOSS_SVG;
+$('mapBoss').onclick=()=>{ if(isBossArea() && !bossBeaten(lvl()) && !state.enemy) startFight('boss'); };
 $('mapSpells').addEventListener('click',e=>{ const b=e.target.closest('[data-mspell]'); if(!b||b.disabled) return;
-  const f=areaFlags(); if(f.spell||state.spells.length>=MAX_SPELLS) return;
-  snapshot(); const k=b.dataset.mspell; areaFlags().spell=true; state.spells.push(k);
+  if(state.spells.length>=MAX_SPELLS) return;
+  snapshot(); const k=b.dataset.mspell; state.spells.push(k);
   addLog(`Gained ${SPELLS[k].name} (area ${state.area||1})`); toast(`${SPELLS[k].name} added to your spells`); save(); render(); });
 $('bUndo').onclick=()=>$('undo').click();
 $('mapFight2').onclick=()=>{

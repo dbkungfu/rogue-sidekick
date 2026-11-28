@@ -24,7 +24,7 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 
 1. **Pick a hero:** tap New run (bottom right), pick a hero, then choose In-app or My dice. You start on the Map.
 2. **Play your room card:** use Room roll or Gain a spell on the Map (one spell and one monster fight per area). Update Gold, Food and HP on Stats.
-3. **Fight monsters:** Map → Fight monster opens the battle screen. Bosses start on their own. Cast spells in battle.
+3. **Fight monsters:** Map → Fight monster opens the battle screen (up to 2 monsters per area). In a boss area, play your room cards first, then tap **Boss**. Cast spells in battle.
 4. **Roll and hit:** tap your dice faces, then Deal damage.
 5. **Move on:** Map → Next area (uses 1 Food). Beating a boss moves you on automatically.
 6. **Oops?** Tap Undo.
@@ -36,7 +36,7 @@ Rogue Sidekick replaces the character card while you play the original Mini Rogu
 - **Dice modes:** **My dice** (the default) lets you roll your physical dice and tap in the results; **In-app** rolls them for you.
 - **Spells:** Fire, Ice, Poison and Heal. You can hold up to 2 (duplicates allowed), and cast or drop them.
 - **Ranks:** XP resets after each rank-up (6, 12 and 18 XP). Losing XP at 0 drops a rank, and extra XP at Rank IV heals HP.
-- **Dungeon:** a Map page with all 14 areas over 5 levels and a boss at the end of each level. **Next area** uses 1 Food (or costs 2 HP if you're starving), and a **Pit** drops you to the area directly below on the next level. Like the board game, you can't leave a fight, and you must beat each boss to move on.
+- **Dungeon:** a Map page with all 14 areas over 5 named levels (Black Sewers to the Sunken Keep of Og) and a named boss at the end of each level. Monsters and bosses use their card names, from Undead Soldier to Og's Remains. **Next area** uses 1 Food (or costs 2 HP if you're starving), and a **Pit** drops you to the area directly below on the next level. Like the board game, you can't leave a fight, and you must beat each boss to move on.
 - **Extras:** a built-in how-to guide (with the app version), a run log, undo, 3D dice rolls, scroll-style page changes, a day/night theme toggle (it follows your phone's setting until you choose), and cinematic sound effects you can switch off with the speaker button (top right).
 
 ## Run it locally
